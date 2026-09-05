@@ -31,6 +31,25 @@ type ProjectMediaClip = {
 	points: LocalizedText[];
 };
 
+type ProjectComparisonOption = {
+	label: string;
+	labelCn: string;
+	videoFile: string;
+	description: string;
+	descriptionCn: string;
+};
+
+type ProjectComparisonClip = {
+	title: string;
+	titleCn: string;
+	label: string;
+	labelCn: string;
+	description: string;
+	descriptionCn: string;
+	options: ProjectComparisonOption[];
+	points: LocalizedText[];
+};
+
 export type PortfolioProject = {
 	id: string;
 	slug: string;
@@ -54,6 +73,7 @@ export type PortfolioProject = {
 	metrics: ProjectMetric[];
 	highlights: LocalizedText[];
 	mediaClips?: ProjectMediaClip[];
+	comparisonClips?: ProjectComparisonClip[];
 };
 
 export const profile = {
@@ -501,52 +521,167 @@ export const projects: PortfolioProject[] = [
 	},
 	{
 		id: '03',
-		slug: 'global-illumination-renderer',
-		title: 'Global Illumination Renderer',
-		titleCn: 'Global Illumination Renderer',
-		subtitle: 'PBR, BVH, MIS & Denoising',
-		subtitleCn: '物理渲染、加速结构、采样优化和降噪',
+		slug: 'advanced-path-tracing-renderer',
+		title: 'Advanced Path Tracing Renderer',
+		titleCn: '高级路径追踪渲染器',
+		subtitle: 'Physically Based Materials, Global Illumination & Rendering Optimization',
+		subtitleCn: '基于物理材质、全局光照与渲染加速',
 		type: 'Personal Project',
 		typeCn: '个人项目',
 		role: 'Rendering Programmer',
 		roleCn: '渲染程序',
 		image: 'assets/projects/cg-demo/cover.png',
 		previewGif: 'assets/projects/cg-demo/preview.gif',
-		videoFile: '',
+		previewVideo: 'assets/projects/advanced-path-tracing-renderer/videos/material-gallery-env-on.mp4',
+		videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/material-gallery-env-on.mp4',
 		videoUrl: '',
 		visual: 'renderer',
 		summary:
-			'A C++ physically based renderer covering material models, light transport, acceleration structures, sampling, and AI denoising.',
+			'A C++ offline renderer focused on path tracing and light transport, with physically based BSDFs, MIS, environment map sampling, Binned SAH BVH, tile-based multithreading, and Intel OIDN denoising.',
 		summaryCn:
-			'使用 C++ 实现物理渲染器，覆盖材质模型、光线传输、加速结构、采样优化和 AI 降噪。',
-		tags: ['C++', 'PBR', 'GGX', 'BVH', 'MIS', 'OIDN'],
+			'使用 C++ 实现离线路径追踪渲染器，覆盖基于物理的 BSDF 材质、MIS、Environment Map Sampling、Binned SAH BVH、Tile-based 多线程和 Intel OIDN 降噪。',
+		tags: ['C++', 'Path Tracing', 'BSDF', 'MIS', 'Environment Map', 'Binned SAH BVH', 'Intel OIDN'],
 		metrics: [
 			{
-				label: 'BSDF',
+				label: 'Materials',
 				labelCn: '材质模型',
-				value: 'GGX / Oren-Nayar',
-				valueCn: 'GGX / Oren-Nayar',
+				value: 'GGX / Oren-Nayar / Plastic',
+				valueCn: 'GGX / Oren-Nayar / Plastic',
 			},
 			{
-				label: 'Accel',
-				labelCn: '加速结构',
-				value: 'Binned SAH BVH',
-				valueCn: 'Binned SAH BVH',
+				label: 'Light Transport',
+				labelCn: '光线传输',
+				value: 'Path Tracing / Light Tracing / IR',
+				valueCn: 'Path Tracing / Light Tracing / IR',
 			},
-			{ label: 'Denoise', labelCn: '降噪', value: 'Intel OIDN', valueCn: 'Intel OIDN' },
+			{ label: 'Optimization', labelCn: '渲染加速', value: 'BVH / Threads / OIDN', valueCn: 'BVH / Threads / OIDN' },
 		],
 		highlights: [
 			{
-				en: 'Implemented GGX, Oren-Nayar, Plastic BSDF, and other material models.',
-				cn: '实现 GGX、Oren-Nayar、Plastic BSDF 等材质模型。',
+				en: 'Implemented multiple BSDF models including GGX conductor, microfacet dielectric, glass, Oren-Nayar diffuse, and Plastic materials.',
+				cn: '实现 GGX conductor、microfacet dielectric、glass、Oren-Nayar diffuse 和 Plastic 等 BSDF 材质模型。',
 			},
 			{
-				en: 'Extended light transport with Light Tracing and Instant Radiosity / VPL support.',
-				cn: '扩展 Light Tracing 和 Instant Radiosity / VPL，用于支持间接光照。',
+				en: 'Built path tracing with direct lighting, Russian Roulette path termination, MIS weights, and explicit handling for light hits and environment lighting.',
+				cn: '实现 Path Tracing 主流程，包括直接光照、Russian Roulette 路径终止、MIS 权重，以及命中光源和环境光时的能量处理。',
 			},
 			{
-				en: 'Reduced noise and render time with MIS, environment light importance sampling, and tile-based multithreading.',
-				cn: '结合 MIS、环境光重要性采样和 Tile-based 多线程，降低噪声并提升渲染效率。',
+				en: 'Extended the renderer with Light Tracing and Instant Radiosity, storing VPLs and evaluating visible VPL contribution during the camera pass.',
+				cn: '扩展 Light Tracing 和 Instant Radiosity，在光线路径上生成 VPL，并在相机渲染阶段累加可见 VPL 的间接光贡献。',
+			},
+			{
+				en: 'Reduced render noise and waiting time with environment map importance sampling, Binned SAH BVH traversal, tile-based multithreading, and Intel OIDN.',
+				cn: '通过 Environment Map importance sampling、Binned SAH BVH、Tile-based 多线程和 Intel OIDN，降低噪声并缩短等待时间。',
+			},
+		],
+		comparisonClips: [
+			{
+				title: 'MIS Comparison',
+				titleCn: 'MIS 采样对比',
+				label: 'Variance Reduction',
+				labelCn: '降噪采样',
+				description:
+					'Cornell Box is used to compare ordinary path tracing against MIS. The comparison makes reflective highlights and indirect light convergence easier to explain visually.',
+				descriptionCn:
+					'使用 Cornell Box 对比普通 Path Tracing 与 MIS。这个对比能直观看出采样策略对高光、间接光收敛和噪声分布的影响。',
+				options: [
+					{
+						label: 'Without MIS',
+						labelCn: '未使用 MIS',
+						videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/cornellbox-mis-off.mp4',
+						description: 'Baseline path tracing without multiple importance sampling.',
+						descriptionCn: '普通 Path Tracing 结果，没有使用 Multiple Importance Sampling。',
+					},
+					{
+						label: 'With MIS',
+						labelCn: '使用 MIS',
+						videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/cornellbox-mis-on.mp4',
+						description: 'MIS balances BSDF sampling and light sampling to reduce visible variance.',
+						descriptionCn: 'MIS 在 BSDF sampling 与 light sampling 之间计算权重，用于降低可见噪声。',
+					},
+				],
+				points: [
+					{
+						en: 'The implementation converts area-light probability to solid-angle probability before applying balance-heuristic weights.',
+						cn: '实现时将 Area Light 的面积概率转换到 Solid Angle 概率域，再用 balance heuristic 计算权重。',
+					},
+					{
+						en: 'The renderer also handles paths that randomly hit emissive surfaces or the environment map after a BSDF sample.',
+						cn: '当 BSDF sample 后随机命中发光面或环境光时，渲染器会继续用上一跳的 PDF 计算贡献权重。',
+					},
+				],
+			},
+			{
+				title: 'Intel OIDN Denoising',
+				titleCn: 'Intel OIDN 降噪',
+				label: 'AI Denoise',
+				labelCn: 'AI 降噪',
+				description:
+					'The material ball scene compares the raw noisy render with the OIDN filtered result, using color, albedo, and normal buffers as denoising inputs.',
+				descriptionCn:
+					'材质球场景对比原始噪声画面与 OIDN 过滤后的结果。降噪输入包括 color、albedo 和 normal buffer。',
+				options: [
+					{
+						label: 'Raw Render',
+						labelCn: '原始渲染',
+						videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/materialball-oidn-off.mp4',
+						description: 'Low-sample render before denoising.',
+						descriptionCn: '低采样下未降噪的原始结果。',
+					},
+					{
+						label: 'OIDN Result',
+						labelCn: 'OIDN 结果',
+						videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/materialball-oidn-on.mp4',
+						description: 'AI denoised result using auxiliary render buffers.',
+						descriptionCn: '使用辅助渲染缓冲后的 AI 降噪结果。',
+					},
+				],
+				points: [
+					{
+						en: 'The render loop writes albedo and normal buffers alongside color so the denoiser has scene-structure guidance.',
+						cn: '渲染循环在 color 外同步写入 albedo 和 normal buffer，让降噪器获得场景结构信息。',
+					},
+					{
+						en: 'This is useful for portfolio viewing because a clean preview can be produced from fewer samples.',
+						cn: '这对作品集展示很实用：较少采样也能得到更容易观察的干净结果。',
+					},
+				],
+			},
+			{
+				title: 'Environment Lighting',
+				titleCn: 'Environment Map 光照',
+				label: 'Image-Based Lighting',
+				labelCn: '环境光照',
+				description:
+					'The material gallery shows how environment map lighting changes reflections and material readability across several BSDF types.',
+				descriptionCn:
+					'材质球组展示 Environment Map 对反射、材质层次和整体可读性的影响，适合用来说明材质模型和环境光采样的关系。',
+				options: [
+					{
+						label: 'No Environment',
+						labelCn: '无环境光',
+						videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/material-gallery-env-off.mp4',
+						description: 'Material gallery without environment lighting.',
+						descriptionCn: '没有 Environment Map 光照的材质球组。',
+					},
+					{
+						label: 'Environment On',
+						labelCn: '启用环境光',
+						videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/material-gallery-env-on.mp4',
+						description: 'Material gallery lit by an environment map.',
+						descriptionCn: '使用 Environment Map 光照后的材质球组。',
+					},
+				],
+				points: [
+					{
+						en: 'The environment map uses luminance-weighted tabulated distributions for sampling and PDF evaluation.',
+						cn: 'Environment Map 使用基于亮度的离散分布表进行采样，并提供对应 PDF 计算。',
+					},
+					{
+						en: 'This clip is used as the homepage preview because it communicates materials and lighting faster than a technical Cornell Box comparison.',
+						cn: '首页使用这段作为预览，因为材质球和环境光比 Cornell Box 更容易被非技术观看者快速理解。',
+					},
+				],
 			},
 		],
 	},

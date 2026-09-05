@@ -22,6 +22,7 @@ const imageMedia = project.previewGif || project.image;
 const videoFile = project.videoFile;
 const videoUrl = project.videoUrl;
 const mediaClips = project.mediaClips ?? [];
+const comparisonClips = project.comparisonClips ?? [];
 const textAttrs = (en: string, cn: string) => ({
 	'data-lang-en': en,
 	'data-lang-cn': cn,
@@ -128,6 +129,82 @@ const textAttrs = (en: string, cn: string) => ({
 			</article>
 
 			{
+				comparisonClips.length > 0 ? (
+					<article class="detail-card wide comparison-breakdown-card">
+						<p class="eyebrow" {...textAttrs('Comparison Evidence', '对比演示')}>
+							对比演示
+						</p>
+						<h2 {...textAttrs('Feature comparisons from the renderer', '渲染功能对比拆解')}>
+							渲染功能对比拆解
+						</h2>
+						<p
+							{...textAttrs(
+								'Each comparison keeps two videos in one module, so the result can be read as a before-and-after test instead of separate unrelated clips.',
+								'每个模块把两个视频放在同一个功能说明里，方便直接对比前后效果，而不是把素材拆成互不相关的片段。'
+							)}
+						>
+							每个模块把两个视频放在同一个功能说明里，方便直接对比前后效果，而不是把素材拆成互不相关的片段。
+						</p>
+						<div class="comparison-grid">
+							{comparisonClips.map((clip, clipIndex) => (
+								<section class="comparison-card" data-comparison-card>
+									<div class="comparison-media">
+										{clip.options.map((option, optionIndex) => (
+											<video
+												controls
+												playsinline
+												preload="metadata"
+												data-comparison-video={optionIndex}
+												hidden={optionIndex !== 0}
+											>
+												<source src={asset(option.videoFile)} type="video/mp4" />
+											</video>
+										))}
+									</div>
+									<div class="comparison-copy">
+										<span class="clip-label" {...textAttrs(clip.label, clip.labelCn)}>
+											{clip.labelCn}
+										</span>
+										<h3 {...textAttrs(clip.title, clip.titleCn)}>{clip.titleCn}</h3>
+										<p {...textAttrs(clip.description, clip.descriptionCn)}>{clip.descriptionCn}</p>
+										<div class="comparison-controls" role="tablist" aria-label={`${clip.title} comparison options`}>
+											{clip.options.map((option, optionIndex) => (
+												<button
+													type="button"
+													class={optionIndex === 0 ? 'active' : ''}
+													data-comparison-option={optionIndex}
+													aria-selected={optionIndex === 0 ? 'true' : 'false'}
+													aria-controls={`comparison-${clipIndex}-${optionIndex}`}
+													{...textAttrs(option.label, option.labelCn)}
+												>
+													{option.labelCn}
+												</button>
+											))}
+										</div>
+										{clip.options.map((option, optionIndex) => (
+											<p
+												class="comparison-option-note"
+												data-comparison-note={optionIndex}
+												hidden={optionIndex !== 0}
+												{...textAttrs(option.description, option.descriptionCn)}
+											>
+												{option.descriptionCn}
+											</p>
+										))}
+										<ul class="clip-points">
+											{clip.points.map((point) => (
+												<li {...textAttrs(point.en, point.cn)}>{point.cn}</li>
+											))}
+										</ul>
+									</div>
+								</section>
+							))}
+						</div>
+					</article>
+				) : null
+			}
+
+			{
 				mediaClips.length > 0 ? (
 					<article class="detail-card wide media-breakdown-card">
 						<p class="eyebrow" {...textAttrs(uiText.mediaBreakdown.en, uiText.mediaBreakdown.cn)}>
@@ -163,7 +240,7 @@ const textAttrs = (en: string, cn: string) => ({
 							))}
 						</div>
 					</article>
-				) : (
+				) : comparisonClips.length === 0 ? (
 					<article class="detail-card wide field-note">
 						<p class="eyebrow" {...textAttrs(uiText.mediaBreakdown.en, uiText.mediaBreakdown.cn)}>
 							{uiText.mediaBreakdown.cn}
@@ -173,7 +250,7 @@ const textAttrs = (en: string, cn: string) => ({
 							{uiText.mediaBreakdownBody.cn}
 						</p>
 					</article>
-				)
+				) : null
 			}
 		</section>
 
@@ -196,6 +273,40 @@ const textAttrs = (en: string, cn: string) => ({
 		</section>
 	</main>
 </Layout>
+
+<script>
+	const comparisonCards = document.querySelectorAll<HTMLElement>('[data-comparison-card]');
+
+	comparisonCards.forEach((card) => {
+		const buttons = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-comparison-option]'));
+		const videos = Array.from(card.querySelectorAll<HTMLVideoElement>('[data-comparison-video]'));
+		const notes = Array.from(card.querySelectorAll<HTMLElement>('[data-comparison-note]'));
+
+		const activate = (targetIndex: string) => {
+			buttons.forEach((button) => {
+				const isActive = button.dataset.comparisonOption === targetIndex;
+				button.classList.toggle('active', isActive);
+				button.setAttribute('aria-selected', isActive ? 'true' : 'false');
+			});
+
+			videos.forEach((video) => {
+				const isActive = video.dataset.comparisonVideo === targetIndex;
+				video.hidden = !isActive;
+				if (!isActive) {
+					video.pause();
+				}
+			});
+
+			notes.forEach((note) => {
+				note.hidden = note.dataset.comparisonNote !== targetIndex;
+			});
+		};
+
+		buttons.forEach((button) => {
+			button.addEventListener('click', () => activate(button.dataset.comparisonOption ?? '0'));
+		});
+	});
+</script>
 
 <style>
 	:global(*) {
@@ -512,8 +623,102 @@ const textAttrs = (en: string, cn: string) => ({
 		gap: 18px;
 	}
 
+	.comparison-breakdown-card {
+		display: grid;
+		gap: 18px;
+	}
+
 	.media-breakdown-card h2 {
 		margin-bottom: 0;
+	}
+
+	.comparison-breakdown-card h2 {
+		margin-bottom: 0;
+	}
+
+	.comparison-grid {
+		display: grid;
+		gap: 16px;
+	}
+
+	.comparison-card {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+		overflow: hidden;
+		border: 1px solid rgba(15, 96, 120, 0.14);
+		border-radius: 8px;
+		background: rgba(246, 252, 253, 0.78);
+	}
+
+	.comparison-media {
+		min-height: 310px;
+		background: #08212b;
+	}
+
+	.comparison-media video {
+		display: block;
+		width: 100%;
+		height: 100%;
+		min-height: 310px;
+		object-fit: contain;
+		background: #08212b;
+	}
+
+	.comparison-media video[hidden],
+	.comparison-option-note[hidden] {
+		display: none;
+	}
+
+	.comparison-copy {
+		display: flex;
+		flex-direction: column;
+		padding: 20px;
+	}
+
+	.comparison-copy h3 {
+		margin: 0 0 8px;
+		color: #0d2530;
+		font-size: 1.34rem;
+		line-height: 1.18;
+	}
+
+	.comparison-controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 2px 0 10px;
+	}
+
+	.comparison-controls button {
+		min-height: 34px;
+		padding: 0 11px;
+		border: 1px solid rgba(15, 96, 120, 0.18);
+		border-radius: 6px;
+		background: rgba(255, 255, 255, 0.72);
+		color: #0f6078;
+		cursor: pointer;
+		font-family: "Cascadia Code", Consolas, monospace;
+		font-size: 0.76rem;
+		font-weight: 900;
+	}
+
+	.comparison-controls button:hover,
+	.comparison-controls button:focus-visible,
+	.comparison-controls button.active {
+		border-color: rgba(15, 125, 153, 0.52);
+		background: #0f7d99;
+		color: #fff;
+		outline: none;
+	}
+
+	.comparison-option-note {
+		margin-bottom: 12px;
+		padding: 10px 12px;
+		border-left: 3px solid rgba(24, 166, 200, 0.64);
+		border-radius: 6px;
+		background: rgba(237, 248, 250, 0.72);
+		color: #48666f;
+		font-size: 0.94rem;
 	}
 
 	.clip-grid {
@@ -714,6 +919,15 @@ const textAttrs = (en: string, cn: string) => ({
 
 		.clip-grid {
 			grid-template-columns: 1fr;
+		}
+
+		.comparison-card {
+			grid-template-columns: 1fr;
+		}
+
+		.comparison-media,
+		.comparison-media video {
+			min-height: 260px;
 		}
 	}
 
