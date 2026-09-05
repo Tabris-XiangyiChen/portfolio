@@ -1,5 +1,5 @@
 ---
-import { heroStats, navItems, profile, projects, skillGroups, uiText } from '../data/portfolio';
+import { educationExperience, heroStats, navItems, profile, projects, skillGroups, uiText } from '../data/portfolio';
 import Layout from '../layouts/Layout.astro';
 
 const basePath = import.meta.env.BASE_URL.endsWith('/')
@@ -79,7 +79,19 @@ const textAttrs = (en: string, cn: string) => ({
 									data-project-slide
 								>
 									<div class="slide-media">
-										{project.image ? (
+										{project.previewVideo ? (
+											<video
+												autoplay
+												muted
+												loop
+												playsinline
+												preload="metadata"
+												poster={project.image ? asset(project.image) : undefined}
+												aria-label={`${project.title} project video preview`}
+											>
+												<source src={asset(project.previewVideo)} type="video/mp4" />
+											</video>
+										) : project.image ? (
 											<img src={asset(project.image)} alt={`${project.title} project preview`} />
 										) : (
 											<div class={`visual-placeholder ${project.visual}`} aria-hidden="true">
@@ -120,6 +132,24 @@ const textAttrs = (en: string, cn: string) => ({
 				</div>
 			</div>
 
+			<div class="education-strip" aria-label="Education experience">
+				<p class="education-kicker" {...textAttrs(uiText.education.en, uiText.education.cn)}>
+					{uiText.education.cn}
+				</p>
+				{
+					educationExperience.map((item) => (
+						<article class="education-item">
+							<div>
+								<strong {...textAttrs(item.school, item.schoolCn)}>{item.schoolCn}</strong>
+								<span {...textAttrs(item.degree, item.degreeCn)}>{item.degreeCn}</span>
+							</div>
+							<time>{item.period}</time>
+							<small {...textAttrs(item.focus, item.focusCn)}>{item.focusCn}</small>
+						</article>
+					))
+				}
+			</div>
+
 			<div class="hero-status" aria-label="Portfolio status summary">
 				{
 					heroStats.map((stat) => (
@@ -150,7 +180,19 @@ const textAttrs = (en: string, cn: string) => ({
 					projects.map((project) => (
 						<a class={`project-card ${project.visual}`} href={projectHref(project.slug)}>
 							<div class="project-media">
-								{project.previewGif || project.image ? (
+								{project.previewVideo ? (
+									<video
+										autoplay
+										muted
+										loop
+										playsinline
+										preload="metadata"
+										poster={project.image ? asset(project.image) : undefined}
+										aria-label={`${project.title} project video preview`}
+									>
+										<source src={asset(project.previewVideo)} type="video/mp4" />
+									</video>
+								) : project.previewGif || project.image ? (
 									<img
 										src={asset(project.previewGif || project.image)}
 										alt={`${project.title} project preview`}
@@ -669,6 +711,10 @@ const textAttrs = (en: string, cn: string) => ({
 		transform: scale(1.035);
 	}
 
+	.hero-slide:hover .slide-media > video {
+		transform: scale(1.035);
+	}
+
 	.slide-media {
 		position: absolute;
 		inset: 0;
@@ -677,6 +723,7 @@ const textAttrs = (en: string, cn: string) => ({
 	}
 
 	.slide-media > img,
+	.slide-media > video,
 	.slide-media .visual-placeholder {
 		display: block;
 		width: 100%;
@@ -685,7 +732,8 @@ const textAttrs = (en: string, cn: string) => ({
 		transition: transform 420ms ease;
 	}
 
-	.slide-media > img {
+	.slide-media > img,
+	.slide-media > video {
 		filter: saturate(1.04) contrast(0.96);
 	}
 
@@ -826,6 +874,85 @@ const textAttrs = (en: string, cn: string) => ({
 		margin-top: 18px;
 	}
 
+	.education-strip {
+		position: relative;
+		z-index: 3;
+		display: grid;
+		grid-template-columns: 140px repeat(2, minmax(0, 1fr));
+		gap: 10px;
+		align-items: stretch;
+		margin-top: 18px;
+		padding: 10px;
+		border: 1px solid rgba(15, 96, 120, 0.13);
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.66);
+		box-shadow: 0 14px 36px rgba(14, 76, 94, 0.08);
+		backdrop-filter: blur(14px);
+	}
+
+	.education-kicker {
+		display: flex;
+		align-items: center;
+		margin: 0;
+		padding: 10px 12px;
+		border-right: 1px solid rgba(15, 96, 120, 0.12);
+		color: #0f7d99;
+		font-family: "Cascadia Code", Consolas, monospace;
+		font-size: 0.78rem;
+		font-weight: 900;
+		text-transform: uppercase;
+	}
+
+	.education-item {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 4px 12px;
+		padding: 10px 12px;
+		border: 1px solid rgba(15, 96, 120, 0.1);
+		border-left: 3px solid rgba(24, 166, 200, 0.64);
+		border-radius: 6px;
+		background: rgba(246, 252, 253, 0.64);
+	}
+
+	.education-item div {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 10px;
+		align-items: baseline;
+		min-width: 0;
+	}
+
+	.education-item strong {
+		color: #0d2530;
+		font-size: 0.95rem;
+		line-height: 1.25;
+	}
+
+	.education-item span,
+	.education-item time,
+	.education-item small {
+		color: #52717a;
+		line-height: 1.35;
+	}
+
+	.education-item span {
+		font-weight: 700;
+	}
+
+	.education-item time {
+		justify-self: end;
+		color: #0f6078;
+		font-family: "Cascadia Code", Consolas, monospace;
+		font-size: 0.78rem;
+		font-weight: 800;
+		white-space: nowrap;
+	}
+
+	.education-item small {
+		grid-column: 1 / -1;
+		font-size: 0.82rem;
+	}
+
 	.status-item {
 		padding: 18px;
 	}
@@ -892,7 +1019,8 @@ const textAttrs = (en: string, cn: string) => ({
 		background: #dff3f7;
 	}
 
-	.project-media img {
+	.project-media img,
+	.project-media video {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -900,7 +1028,8 @@ const textAttrs = (en: string, cn: string) => ({
 		transition: transform 220ms ease;
 	}
 
-	.project-card:hover .project-media img {
+	.project-card:hover .project-media img,
+	.project-card:hover .project-media video {
 		transform: scale(1.035);
 	}
 
@@ -1114,7 +1243,7 @@ const textAttrs = (en: string, cn: string) => ({
 
 	.skill-grid {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 14px;
 	}
 
@@ -1190,6 +1319,7 @@ const textAttrs = (en: string, cn: string) => ({
 		}
 
 		.hero-status,
+		.education-strip,
 		.project-grid,
 		.skill-grid,
 		.metric-grid {
@@ -1198,6 +1328,19 @@ const textAttrs = (en: string, cn: string) => ({
 
 		.hero-status {
 			margin-top: 14px;
+		}
+
+		.education-kicker {
+			border-right: 0;
+			border-bottom: 1px solid rgba(15, 96, 120, 0.12);
+		}
+
+		.education-item {
+			grid-template-columns: 1fr;
+		}
+
+		.education-item time {
+			justify-self: start;
 		}
 
 		.project-title-row {

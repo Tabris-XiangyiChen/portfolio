@@ -10,6 +10,27 @@ type ProjectMetric = {
 	valueCn: string;
 };
 
+type EducationItem = {
+	school: string;
+	schoolCn: string;
+	degree: string;
+	degreeCn: string;
+	period: string;
+	focus: string;
+	focusCn: string;
+};
+
+type ProjectMediaClip = {
+	title: string;
+	titleCn: string;
+	label: string;
+	labelCn: string;
+	videoFile: string;
+	description: string;
+	descriptionCn: string;
+	points: LocalizedText[];
+};
+
 export type PortfolioProject = {
 	id: string;
 	slug: string;
@@ -23,6 +44,7 @@ export type PortfolioProject = {
 	roleCn: string;
 	image: string;
 	previewGif: string;
+	previewVideo?: string;
 	videoFile: string;
 	videoUrl: string;
 	visual: 'ocean' | 'tank' | 'renderer' | 'dx12';
@@ -31,6 +53,7 @@ export type PortfolioProject = {
 	tags: string[];
 	metrics: ProjectMetric[];
 	highlights: LocalizedText[];
+	mediaClips?: ProjectMediaClip[];
 };
 
 export const profile = {
@@ -49,9 +72,31 @@ export const profile = {
 	resumeUrl: 'assets/documents/XiangyiChen_GameEngine_CV_zh.pdf',
 };
 
+export const educationExperience: EducationItem[] = [
+	{
+		school: 'University of Warwick',
+		schoolCn: '华威大学',
+		degree: 'Games Engineering, MSc',
+		degreeCn: 'Games Engineering, MSc',
+		period: '2025.09 - 2026.12',
+		focus: 'Game engine, advanced computer graphics, real-time rendering, simulation systems',
+		focusCn: '游戏引擎、高级计算机图形学、实时渲染、模拟系统',
+	},
+	{
+		school: 'Harbin Engineering University',
+		schoolCn: '哈尔滨工程大学',
+		degree: 'Software Engineering, BEng',
+		degreeCn: '软件工程 本科',
+		period: '2019.09 - 2023.07',
+		focus: 'Data structures, operating systems, software engineering, computer networks',
+		focusCn: '数据结构、操作系统、软件工程、计算机网络',
+	},
+];
+
 export const uiText = {
 	languageShortCn: '中文',
 	languageShortEn: 'EN',
+	education: { en: 'Education', cn: '教育背景' },
 	resume: { en: 'Resume', cn: '简历' },
 	viewProjects: { en: 'View Projects', cn: '查看项目' },
 	contact: { en: 'Contact', cn: '联系我' },
@@ -62,11 +107,11 @@ export const uiText = {
 		cn: '用动态预览快速理解每个项目',
 	},
 	selectedProjectsBody: {
-		en: 'Each card opens a project detail page. GIF previews are used when available; static images and styled placeholders remain as fallback media.',
-		cn: '每个卡片都可以进入详情页。已有素材会优先显示 GIF 动态预览，没有素材的项目会先使用占位视觉，后续只需要替换媒体文件。',
+		en: 'Each card opens a project detail page. Video previews are used when available; static images and styled placeholders remain as fallback media.',
+		cn: '每个卡片都可以进入详情页。已有素材会优先显示动态视频预览，没有素材的项目会先使用占位视觉，后续只需要替换媒体文件。',
 	},
 	techStack: { en: 'Tech Stack', cn: '技能栈' },
-	techTitle: { en: 'Readable engineering signals', cn: '可以快速判断能力方向的技术标签' },
+	techTitle: { en: 'Focused technical strengths', cn: '核心技术方向' },
 	about: { en: 'About', cn: '关于我' },
 	aboutTitle: {
 		en: 'Game systems, rendering, and engine-level practice.',
@@ -92,8 +137,8 @@ export const uiText = {
 	demonstrates: { en: 'What this project demonstrates', cn: '这个项目体现了什么能力' },
 	mediaBreakdown: { en: 'Project Breakdown', cn: '项目拆解' },
 	mediaBreakdownBody: {
-		en: 'This section is reserved for a short gameplay video, architecture diagram, performance comparison, or report link. The current version keeps the structure ready while project media is being prepared.',
-		cn: '这里后续适合补充玩法视频、架构图、性能对比或报告链接。当前版本先保留清晰的详情页结构，等你整理好项目视频和截图后可以直接替换。',
+		en: 'Short clips are grouped by gameplay and technical responsibility, so the project can be understood from both player-facing behavior and implementation work.',
+		cn: '这里把演示视频按玩法和技术职责拆开，让 HR 能先看懂项目效果，也让技术面试官能继续追到实现重点。',
 	},
 	continue: { en: 'Continue', cn: '继续浏览' },
 	otherProjects: { en: 'Other project dossiers', cn: '其他项目详情' },
@@ -126,35 +171,38 @@ export const heroStats = [
 	{
 		label: 'Showcase Format',
 		labelCn: '展示方式',
-		value: 'GIF Previews + Detail Pages',
-		valueCn: 'GIF 预览 + 详情页',
+		value: 'Video Previews + Detail Pages',
+		valueCn: '视频预览 + 详情页',
 	},
 ];
 
 export const skillGroups = [
 	{
-		title: 'Programming',
-		titleCn: '编程基础',
+		title: 'Programming Languages',
+		titleCn: '编程语言',
 		code: 'CORE.LANG',
-		items: ['C/C++', 'Python', 'HLSL', 'OOP', 'Data Structures'],
+		items: ['C++', 'Python', 'HLSL'],
 	},
 	{
-		title: 'Unreal Engine',
+		title: 'Unreal Engine Systems',
 		titleCn: 'Unreal Engine',
-		code: 'ENGINE.UE5',
-		items: ['Actor Component', 'DataAsset', 'DataTable', 'Delegate', 'Timer', 'Niagara', 'UMG'],
+		code: 'ENGINE.RENDER',
+		items: ['UE5 C++', 'RDG', 'Compute Shader', 'DataAsset / DataTable', 'Niagara', 'UMG'],
 	},
 	{
-		title: 'Rendering',
-		titleCn: '图形渲染',
-		code: 'RENDER.PIPELINE',
-		items: ['DirectX 12', 'PBR', 'Ray Tracing', 'BVH', 'MIS', 'Soft Rasterization', 'SIMD'],
-	},
-	{
-		title: 'Tools',
-		titleCn: '开发工具',
-		code: 'TOOLS.DEBUG',
-		items: ['Visual Studio', 'Git/GitHub', 'RenderDoc', 'PIX', 'Windows C++'],
+		title: 'Rendering & Optimization',
+		titleCn: '渲染与性能优化',
+		code: 'GRAPHICS.CORE',
+		items: [
+			'DirectX 12',
+			'PBR',
+			'Ray Tracing',
+			'BVH / MIS',
+			'FFT Ocean',
+			'Soft Rasterization',
+			'SIMD / Multithreading',
+			'RenderDoc',
+		],
 	},
 ];
 
@@ -172,14 +220,15 @@ export const projects: PortfolioProject[] = [
 		roleCn: '玩法与渲染程序',
 		image: 'assets/projects/fishing-master/cover.png',
 		previewGif: 'assets/projects/fishing-master/preview.gif',
-		videoFile: '',
+		previewVideo: 'assets/projects/fishing-master/videos/home-loop.mp4',
+		videoFile: 'assets/projects/fishing-master/videos/fishing-demo.mp4',
 		videoUrl: '',
 		visual: 'ocean',
 		summary:
-			'An Unreal Engine 5 project that combines an open-water fishing loop with GPU FFT ocean simulation and boat-water interaction feedback.',
+			'An Unreal Engine 5 fishing project that connects boat navigation, QTE fishing, Fever Mode, bomb harvesting, and GPU FFT ocean rendering into one playable loop.',
 		summaryCn:
-			'基于 UE5 C++ 实现开放海面钓鱼玩法，并结合 GPU FFT Ocean 模拟构建可交互的海面和船体反馈。',
-		tags: ['UE5', 'C++', 'HLSL', 'FFT Ocean', 'DataTable', 'Delegate'],
+			'基于 UE5 C++ 实现开放海面钓鱼玩法，将船只移动、QTE 钓鱼、Fever Mode、炸弹捕鱼和 GPU FFT Ocean 海面渲染整合成完整可玩的循环。',
+		tags: ['UE5', 'C++', 'HLSL', 'RDG', 'Compute Shader', 'FFT Ocean', 'Single Layer Water'],
 		metrics: [
 			{ label: 'Ocean', labelCn: '海面模拟', value: 'JONSWAP', valueCn: 'JONSWAP' },
 			{
@@ -192,16 +241,102 @@ export const projects: PortfolioProject[] = [
 		],
 		highlights: [
 			{
-				en: 'Built fish spawning, rod state flow, QTE and Fever Mode, quest tracking, and UI updates.',
-				cn: '实现鱼群生成、鱼竿状态流程、QTE / Fever Mode、任务追踪和 UI 更新。',
+				en: 'Built the playable loop around boat navigation, fish swarms, QTE catches, Fever Mode, bomb harvesting, quest progress, and HUD updates.',
+				cn: '围绕船只移动、鱼群、QTE 捕获、Fever Mode、炸弹捕鱼、任务进度和 HUD 更新搭建完整玩法循环。',
 			},
 			{
-				en: 'Used DataTable and DataAsset to drive fish data, quests, and gameplay parameters.',
-				cn: '使用 DataTable / DataAsset 管理鱼类、任务和玩法参数，方便后续扩展。',
+				en: 'Used DataTable and DataAsset to organize fish species, swarm behavior, QTE timing, quest objectives, and tuning parameters.',
+				cn: '使用 DataTable / DataAsset 组织鱼类数据、鱼群行为、QTE 时间窗口、任务目标和玩法调参数据。',
 			},
 			{
-				en: 'Implemented dynamic ocean rendering with JONSWAP, Butterfly IFFT, Clipmap Mesh, and Single Layer Water.',
-				cn: '基于 JONSWAP、Butterfly IFFT、Clipmap Mesh 和 Single Layer Water 实现动态海面。',
+				en: 'Implemented an FFT ocean pipeline with JONSWAP spectrum generation, RDG compute passes, Butterfly IFFT, displacement and normal LUTs, and Single Layer Water shading.',
+				cn: '实现 FFT Ocean 管线：JONSWAP 频谱生成、RDG Compute Shader、Butterfly IFFT、位移/法线 LUT，以及 Single Layer Water 着色。',
+			},
+		],
+		mediaClips: [
+			{
+				title: 'Fishing Loop',
+				titleCn: '钓鱼玩法循环',
+				label: 'Main Demo',
+				labelCn: '主要演示',
+				videoFile: 'assets/projects/fishing-master/videos/fishing-demo.mp4',
+				description:
+					'Shows the basic player-facing loop: approach a fish swarm, trigger rod interaction, complete QTE timing, and update progress through the HUD.',
+				descriptionCn:
+					'展示最核心的玩家流程：驾驶船靠近鱼群，触发鱼竿交互，通过 QTE 完成捕获，并在 HUD 中更新任务进度。',
+				points: [
+					{
+						en: 'QTE timing is driven by fish data, so different fish can use different catch windows without rewriting gameplay code.',
+						cn: 'QTE 时间窗口由鱼类数据驱动，不同鱼可以配置不同捕获区间，不需要重写玩法代码。',
+					},
+					{
+						en: 'Rod state, catch result, quest progress, and UI feedback are connected as a complete gameplay flow.',
+						cn: '鱼竿状态、捕获结果、任务进度和 UI 反馈被串成一个完整流程。',
+					},
+				],
+			},
+			{
+				title: 'Fever Mode',
+				titleCn: 'Fever Mode',
+				label: 'Reward State',
+				labelCn: '奖励状态',
+				videoFile: 'assets/projects/fishing-master/videos/fever-mode.mp4',
+				description:
+					'Demonstrates the reward state after consecutive perfect catches, temporarily reducing friction and making the fishing loop faster.',
+				descriptionCn:
+					'展示连续 Perfect 捕获后的奖励状态，短时间内降低操作压力，让钓鱼节奏明显加快。',
+				points: [
+					{
+						en: 'Perfect catches accumulate toward Fever Mode, creating a clear reward for precise QTE input.',
+						cn: 'Perfect 捕获会累计进入 Fever Mode，让精准输入有明确奖励。',
+					},
+					{
+						en: 'The boat broadcasts Fever state changes to rods and UI so the mode can affect multiple systems at once.',
+						cn: '船只将 Fever 状态同步给鱼竿和 UI，使一个状态能同时影响多个系统。',
+					},
+				],
+			},
+			{
+				title: 'Bomb Harvesting',
+				titleCn: '炸弹捕鱼',
+				label: 'Risk / Reward',
+				labelCn: '风险收益',
+				videoFile: 'assets/projects/fishing-master/videos/bomb-gameplay.mp4',
+				description:
+					'Shows an alternative harvesting method: the player can throw a bomb to collect quickly, but it consumes the fish swarm and changes the reward outcome.',
+				descriptionCn:
+					'展示另一种捕鱼方式：玩家可以投掷炸弹快速收集，但会摧毁鱼群并改变收益结果。',
+				points: [
+					{
+						en: 'Bomb logic is connected with swarm state, floating fish visuals, collection, VFX, and sound feedback.',
+						cn: '炸弹逻辑连接鱼群状态、漂浮鱼表现、收集逻辑、特效和音效反馈。',
+					},
+					{
+						en: 'This makes the project more than a single QTE prototype by adding a tactical choice to the loop.',
+						cn: '它让项目不只是单一 QTE 原型，而是在循环中加入了取舍选择。',
+					},
+				],
+			},
+			{
+				title: 'Boat And Ocean Feedback',
+				titleCn: '船只与海面反馈',
+				label: 'Rendering Link',
+				labelCn: '渲染联动',
+				videoFile: 'assets/projects/fishing-master/videos/boat-steering.mp4',
+				description:
+					'Shows the boat moving across the open water. In the implementation, the boat behavior is presented together with the ocean shader rather than as a separate isolated demo.',
+				descriptionCn:
+					'展示船只在开放海面上的移动效果。这个素材可以和海面渲染说明放在一起，强调船体表现和海面 Shader 是一起服务玩法场景的。',
+				points: [
+					{
+						en: 'The ocean implementation uses GPU compute passes to produce displacement and normal data for the water material.',
+						cn: '海面实现通过 GPU Compute Shader 生成位移和法线数据，再供水面材质使用。',
+					},
+					{
+						en: 'A future close-up ocean capture would make the FFT water work easier to read visually on the homepage.',
+						cn: '后续如果补录低机位海面近景，会更容易在首页直接看出 FFT Ocean 的效果。',
+					},
+				],
 			},
 		],
 	},
@@ -209,23 +344,24 @@ export const projects: PortfolioProject[] = [
 		id: '02',
 		slug: 'tank-combat-system',
 		title: 'Tank Combat System',
-		titleCn: 'Tank Combat System',
-		subtitle: 'Weapon, Health, Skill & VFX Modules',
-		subtitleCn: '坦克战斗中的武器、生命值、技能和特效模块',
+		titleCn: '坦克战斗系统',
+		subtitle: 'Data-driven Weapons, Health Events, Orbital Strike & VFX',
+		subtitleCn: '数据驱动武器、生命值事件、轨道打击和战斗特效',
 		type: 'Team Project',
 		typeCn: '多人团队项目',
-		role: 'Responsible for weapon, health, skill flow, and Niagara VFX integration',
-		roleCn: '负责武器系统、生命值组件、技能流程和 Niagara 特效接入',
+		role: 'Responsible for weapon system, health component, Orbital Strike, and combat VFX integration',
+		roleCn: '负责武器系统、Health Component、Orbital Strike 和战斗 VFX 接入',
 		image: '',
 		previewGif: '',
-		videoFile: '',
+		previewVideo: 'assets/projects/tank-combat-system/videos/combat-overview.mp4',
+		videoFile: 'assets/projects/tank-combat-system/videos/combat-overview.mp4',
 		videoUrl: '',
 		visual: 'tank',
 		summary:
-			'A team project combat module focused on data-driven weapons, reusable health logic, skill state flow, and combat feedback.',
+			'A team project contribution focused on reusable combat systems: data-driven weapons, a shared health component, damage-driven smoke feedback, projectile and hitscan firing, and an Orbital Strike skill.',
 		summaryCn:
-			'这是团队项目中的战斗模块，我主要负责数据驱动武器系统、通用生命值组件、技能流程和战斗特效反馈。',
-		tags: ['UE5', 'C++', 'DataAsset', 'Damage Framework', 'Niagara', 'FSM'],
+			'这是团队项目中的战斗系统部分，我主要负责可复用的武器系统、Health Component、受伤冒烟反馈、Projectile / Hitscan 开火逻辑，以及 Orbital Strike 技能。',
+		tags: ['UE5', 'C++', 'DataAsset', 'Damage Framework', 'Niagara', 'FSM', 'Multicast Delegates'],
 		metrics: [
 			{
 				label: 'Weapon',
@@ -239,20 +375,127 @@ export const projects: PortfolioProject[] = [
 				value: 'Health Component',
 				valueCn: 'Health Component',
 			},
-			{ label: 'Skill', labelCn: '技能流程', value: 'Orbital Strike', valueCn: 'Orbital Strike' },
+			{ label: 'Skill', labelCn: '技能模块', value: 'Orbital Strike', valueCn: 'Orbital Strike' },
 		],
 		highlights: [
 			{
-				en: 'Wrapped weapon configuration with UPrimaryDataAsset and UWeaponManagerComponent.',
-				cn: '使用 UPrimaryDataAsset 和 UWeaponManagerComponent 封装武器配置。',
+				en: 'Built a data-driven weapon module with UWeaponManagerComponent and weapon DataAssets, supporting both player tanks and AI enemies.',
+				cn: '使用 UWeaponManagerComponent 和武器 DataAsset 搭建数据驱动武器模块，使玩家坦克和 AI 敌人都能复用同一套开火逻辑。',
 			},
 			{
-				en: 'Decoupled damage, UI, and VFX through the Unreal Damage Framework and multicast delegates.',
-				cn: '通过 UE Damage Framework 和 Multicast Delegates 解耦伤害、UI 和 VFX。',
+				en: 'Implemented a reusable Health Component based on Unreal Damage Framework, broadcasting health changes to trigger UI and smoke VFX without hard coupling.',
+				cn: '基于 UE Damage Framework 实现可复用 Health Component，通过事件广播触发 UI 和冒烟 VFX，减少系统硬引用。',
 			},
 			{
-				en: 'Implemented the Orbital Strike skill flow with FSM states and FTimerHandle timing.',
-				cn: '通过 FSM 状态和 FTimerHandle 定时器实现 Orbital Strike 技能流程。',
+				en: 'Implemented the Orbital Strike skill as a state machine with tracking, locking, dropping, radial damage, decal feedback, and Niagara impact effects.',
+				cn: '用 FSM 实现 Orbital Strike 技能流程，包括追踪、锁定、投放、范围伤害、地面预警 Decal 和 Niagara 爆炸表现。',
+			},
+		],
+		mediaClips: [
+			{
+				title: 'Combat Overview',
+				titleCn: '整体战斗演示',
+				label: 'Main Demo',
+				labelCn: '主要演示',
+				videoFile: 'assets/projects/tank-combat-system/videos/combat-overview.mp4',
+				description:
+					'Shows the combat module in context: tank movement, weapon firing, projectile feedback, enemy engagement, and visual effects working together in a playable scene.',
+				descriptionCn:
+					'展示战斗模块在实际场景中的整体效果：坦克移动、武器开火、弹道反馈、敌人交战和特效表现同时运作。',
+				points: [
+					{
+						en: 'This clip is best for the homepage because it communicates the project immediately without requiring technical context.',
+						cn: '这段最适合放在首页，因为不用解释技术细节，也能立刻看出这是坦克战斗项目。',
+					},
+					{
+						en: 'The page keeps the team-project boundary clear by describing this as the combat-system contribution rather than the full game.',
+						cn: '页面会明确这是团队项目中的战斗系统贡献，而不是把整个游戏都写成个人完成。',
+					},
+				],
+			},
+			{
+				title: 'Weapon System',
+				titleCn: '武器系统',
+				label: 'Projectile / Hitscan',
+				labelCn: '开火逻辑',
+				videoFile: 'assets/projects/tank-combat-system/videos/main-cannon.mp4',
+				description:
+					'Demonstrates cannon fire and target interaction. The implementation separates weapon data from firing logic so designers can tune damage, sockets, ammo, sounds, and VFX through assets.',
+				descriptionCn:
+					'展示主炮开火和目标交互。实现上将武器数据与开火逻辑分离，伤害、枪口 Socket、弹药、音效和 VFX 都可以通过资产配置。',
+				points: [
+					{
+						en: 'Projectile weapons use deferred spawning so projectile instances receive damage and configuration before BeginPlay.',
+						cn: 'Projectile 武器使用 deferred spawning，让弹体在 BeginPlay 前拿到伤害和配置数据。',
+					},
+					{
+						en: 'Hitscan weapons use line tracing and Unreal damage application for immediate hit feedback.',
+						cn: 'Hitscan 武器通过 Line Trace 和 UE Damage Framework 实现即时命中反馈。',
+					},
+				],
+			},
+			{
+				title: 'Health And Smoke Feedback',
+				titleCn: 'Health Component 与冒烟反馈',
+				label: 'Damage Events',
+				labelCn: '伤害事件',
+				videoFile: 'assets/projects/tank-combat-system/videos/health-vfx.mp4',
+				description:
+					'Shows health-driven feedback: after taking damage, the tank enters a damaged state and smoke VFX is triggered by health change events.',
+				descriptionCn:
+					'展示生命值驱动的受损反馈：坦克受击后进入受损状态，并通过生命值变化事件触发冒烟 VFX。',
+				points: [
+					{
+						en: 'UHealthComponent listens to OnTakeAnyDamage, clamps armor-reduced damage, and broadcasts health changes.',
+						cn: 'UHealthComponent 监听 OnTakeAnyDamage，计算护甲减伤后的实际伤害，并广播生命值变化。',
+					},
+					{
+						en: 'VFX is triggered through events, so damage logic does not need to directly depend on a specific UI or effect object.',
+						cn: 'VFX 通过事件触发，因此伤害逻辑不需要直接依赖某个具体 UI 或特效对象。',
+					},
+				],
+			},
+			{
+				title: 'Damaged Combat State',
+				titleCn: '受损状态下的交战',
+				label: 'State Feedback',
+				labelCn: '状态反馈',
+				videoFile: 'assets/projects/tank-combat-system/videos/damaged-combat.mp4',
+				description:
+					'Shows a moving combat scenario where the player tank is already damaged, making the health feedback readable during normal gameplay rather than only in a static test.',
+				descriptionCn:
+					'展示己方坦克在受损冒烟状态下继续移动交战，使 Health Component 的反馈不只停留在静态测试，而是能融入实际战斗过程。',
+				points: [
+					{
+						en: 'This clip complements the health VFX test by showing the same system under moving combat conditions.',
+						cn: '这段补充了冒烟测试，展示同一套 Health Component 反馈在移动交战中的表现。',
+					},
+					{
+						en: 'It helps non-technical viewers understand why health events matter in a game scene.',
+						cn: '它能帮助非技术观众理解生命值事件为什么会影响游戏体验。',
+					},
+				],
+			},
+			{
+				title: 'Orbital Strike',
+				titleCn: 'Orbital Strike',
+				label: 'Skill FSM',
+				labelCn: '技能 FSM',
+				videoFile: 'assets/projects/tank-combat-system/videos/orbital-strike.mp4',
+				description:
+					'Demonstrates the enemy Orbital Strike skill: target tracking, lock warning, strike drop, radial damage, and Niagara impact feedback.',
+				descriptionCn:
+					'展示敌方 Orbital Strike 技能：目标追踪、锁定预警、投放打击、范围伤害和 Niagara 爆炸反馈。',
+				points: [
+					{
+						en: 'The skill is implemented with Idle, Tracking, Locked, and Dropping states to keep timing and visual feedback predictable.',
+						cn: '技能使用 Idle、Tracking、Locked、Dropping 状态组织流程，让时序和视觉反馈更清晰。',
+					},
+					{
+						en: 'Runtime decal parameters and Niagara variables are updated from C++ to connect gameplay timing with visual warning cues.',
+						cn: 'C++ 在运行时更新 Decal 参数和 Niagara 变量，把玩法时序和视觉预警连接起来。',
+					},
+				],
 			},
 		],
 	},

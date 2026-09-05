@@ -21,6 +21,7 @@ const otherProjects = projects.filter((item) => item.slug !== project.slug);
 const imageMedia = project.previewGif || project.image;
 const videoFile = project.videoFile;
 const videoUrl = project.videoUrl;
+const mediaClips = project.mediaClips ?? [];
 const textAttrs = (en: string, cn: string) => ({
 	'data-lang-en': en,
 	'data-lang-cn': cn,
@@ -49,8 +50,8 @@ const textAttrs = (en: string, cn: string) => ({
 				{
 					videoFile ? (
 						<div class="media-frame">
-							<video controls preload="metadata" poster={project.image ? asset(project.image) : undefined}>
-								<source src={asset(videoFile)} />
+							<video controls playsinline preload="metadata" poster={project.image ? asset(project.image) : undefined}>
+								<source src={asset(videoFile)} type="video/mp4" />
 							</video>
 							<span class="media-badge" {...textAttrs(uiText.videoReady.en, uiText.videoReady.cn)}>
 								{uiText.videoReady.cn}
@@ -126,15 +127,54 @@ const textAttrs = (en: string, cn: string) => ({
 				</ul>
 			</article>
 
-			<article class="detail-card wide field-note">
-				<p class="eyebrow" {...textAttrs(uiText.mediaBreakdown.en, uiText.mediaBreakdown.cn)}>
-					{uiText.mediaBreakdown.cn}
-				</p>
-				<h2 {...textAttrs(project.subtitle, project.subtitleCn)}>{project.subtitleCn}</h2>
-				<p {...textAttrs(uiText.mediaBreakdownBody.en, uiText.mediaBreakdownBody.cn)}>
-					{uiText.mediaBreakdownBody.cn}
-				</p>
-			</article>
+			{
+				mediaClips.length > 0 ? (
+					<article class="detail-card wide media-breakdown-card">
+						<p class="eyebrow" {...textAttrs(uiText.mediaBreakdown.en, uiText.mediaBreakdown.cn)}>
+							{uiText.mediaBreakdown.cn}
+						</p>
+						<h2 {...textAttrs('Video evidence and implementation notes', '演示视频与实现拆解')}>
+							演示视频与实现拆解
+						</h2>
+						<p {...textAttrs(uiText.mediaBreakdownBody.en, uiText.mediaBreakdownBody.cn)}>
+							{uiText.mediaBreakdownBody.cn}
+						</p>
+						<div class="clip-grid">
+							{mediaClips.map((clip) => (
+								<section class="clip-card">
+									<div class="clip-media">
+										<video controls playsinline preload="metadata" poster={project.image ? asset(project.image) : undefined}>
+											<source src={asset(clip.videoFile)} type="video/mp4" />
+										</video>
+									</div>
+									<div class="clip-copy">
+										<span class="clip-label" {...textAttrs(clip.label, clip.labelCn)}>
+											{clip.labelCn}
+										</span>
+										<h3 {...textAttrs(clip.title, clip.titleCn)}>{clip.titleCn}</h3>
+										<p {...textAttrs(clip.description, clip.descriptionCn)}>{clip.descriptionCn}</p>
+										<ul class="clip-points">
+											{clip.points.map((point) => (
+												<li {...textAttrs(point.en, point.cn)}>{point.cn}</li>
+											))}
+										</ul>
+									</div>
+								</section>
+							))}
+						</div>
+					</article>
+				) : (
+					<article class="detail-card wide field-note">
+						<p class="eyebrow" {...textAttrs(uiText.mediaBreakdown.en, uiText.mediaBreakdown.cn)}>
+							{uiText.mediaBreakdown.cn}
+						</p>
+						<h2 {...textAttrs(project.subtitle, project.subtitleCn)}>{project.subtitleCn}</h2>
+						<p {...textAttrs(uiText.mediaBreakdownBody.en, uiText.mediaBreakdownBody.cn)}>
+							{uiText.mediaBreakdownBody.cn}
+						</p>
+					</article>
+				)
+			}
 		</section>
 
 		<section class="related-projects" aria-labelledby="related-title">
@@ -276,9 +316,17 @@ const textAttrs = (en: string, cn: string) => ({
 		width: 100%;
 		height: 100%;
 		min-height: 470px;
-		object-fit: cover;
 		display: block;
 		filter: saturate(1.02) contrast(0.96);
+	}
+
+	.media-frame img {
+		object-fit: cover;
+	}
+
+	.media-frame video {
+		object-fit: contain;
+		background: #08212b;
 	}
 
 	.media-badge,
@@ -459,6 +507,96 @@ const textAttrs = (en: string, cn: string) => ({
 		content: "";
 	}
 
+	.media-breakdown-card {
+		display: grid;
+		gap: 18px;
+	}
+
+	.media-breakdown-card h2 {
+		margin-bottom: 0;
+	}
+
+	.clip-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+	}
+
+	.clip-card {
+		overflow: hidden;
+		border: 1px solid rgba(15, 96, 120, 0.14);
+		border-radius: 8px;
+		background: rgba(246, 252, 253, 0.76);
+	}
+
+	.clip-media {
+		aspect-ratio: 16 / 9;
+		background: #dff3f7;
+	}
+
+	.clip-media video {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		background: #08212b;
+	}
+
+	.clip-copy {
+		padding: 18px;
+	}
+
+	.clip-label {
+		display: inline-flex;
+		margin-bottom: 8px;
+		padding: 6px 8px;
+		border: 1px solid rgba(24, 166, 200, 0.18);
+		border-radius: 5px;
+		background: #edf8fa;
+		color: #0f7d99;
+		font-family: "Cascadia Code", Consolas, monospace;
+		font-size: 0.74rem;
+		font-weight: 900;
+		text-transform: uppercase;
+	}
+
+	.clip-copy h3 {
+		margin: 0 0 8px;
+		color: #0d2530;
+		font-size: 1.28rem;
+		line-height: 1.18;
+	}
+
+	.clip-copy p {
+		margin-bottom: 12px;
+	}
+
+	.clip-points {
+		display: grid;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: #48666f;
+		line-height: 1.62;
+	}
+
+	.clip-points li {
+		position: relative;
+		padding-left: 15px;
+	}
+
+	.clip-points li::before {
+		position: absolute;
+		left: 0;
+		top: 0.7em;
+		width: 5px;
+		height: 5px;
+		border-radius: 2px;
+		background: #59a96a;
+		content: "";
+	}
+
 	.related-projects {
 		margin-top: 54px;
 	}
@@ -571,6 +709,10 @@ const textAttrs = (en: string, cn: string) => ({
 		}
 
 		.metric-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.clip-grid {
 			grid-template-columns: 1fr;
 		}
 	}
