@@ -97,9 +97,9 @@ export const profile = {
 	headline: 'UE5 C++ gameplay systems, real-time rendering, and graphics programming projects.',
 	headlineCn: '展示 UE5 C++ 玩法系统、实时渲染和底层图形编程项目。',
 	intro:
-		'I am a game engineering graduate focused on Unreal Engine, C++ gameplay systems, rendering, and graphics programming. This portfolio is designed to make each project easy to inspect through media, responsibilities, and implementation notes.',
+		'I am a game engineering graduate focused on Unreal Engine, C++ gameplay systems, real-time rendering, and graphics programming. My work combines playable system design with hands-on implementation of rendering pipelines and performance-oriented tools.',
 	introCn:
-		'我是一名游戏工程方向硕士毕业生，主要关注 Unreal Engine、C++ 玩法系统、实时渲染和图形底层实现。这个作品集会用项目画面、个人职责和实现拆解，让 HR 和面试官都能快速理解我做过什么、解决了什么问题。',
+		'我是一名游戏工程方向硕士毕业生，主要关注 Unreal Engine、C++ 玩法系统、实时渲染和图形编程。项目经历覆盖可玩的系统设计、渲染管线实现以及面向性能的底层工具开发。',
 	email: '1113064699@qq.com',
 	github: 'https://github.com/Tabris-XiangyiChen',
 	resumeUrl: 'assets/documents/XiangyiChen_GameEngine_CV_zh.pdf',
@@ -136,12 +136,12 @@ export const uiText = {
 	viewDetails: { en: 'View Details', cn: '查看详情' },
 	selectedProjects: { en: 'Selected Projects', cn: '项目展示' },
 	selectedProjectsTitle: {
-		en: 'Animated previews for the work that matters most',
-		cn: '用动态预览快速理解每个项目',
+		en: 'Gameplay, rendering, and graphics systems',
+		cn: '玩法、渲染与图形系统实践',
 	},
 	selectedProjectsBody: {
-		en: 'Each card opens a project detail page. Video previews are used when available; static images and styled placeholders remain as fallback media.',
-		cn: '每个卡片都可以进入详情页。已有素材会优先显示动态视频预览，没有素材的项目会先使用占位视觉，后续只需要替换媒体文件。',
+		en: 'Selected work across Unreal Engine gameplay, real-time rendering, and low-level graphics programming.',
+		cn: '围绕 Unreal Engine 玩法系统、实时渲染和底层图形编程的项目实践。',
 	},
 	techStack: { en: 'Tech Stack', cn: '技能栈' },
 	techTitle: { en: 'Focused technical strengths', cn: '核心技术方向' },
@@ -151,30 +151,30 @@ export const uiText = {
 		cn: '我关注玩法系统、渲染技术和引擎层工程实践。',
 	},
 	aboutBody: {
-		en: 'I want this portfolio to show not only what I made, but also what engineering problems each project solved: how gameplay data is organized, how systems are decoupled, how rendering techniques are implemented, and how results can be evaluated.',
-		cn: '我希望这个作品集不只是展示“做过什么”，也能说明每个项目里解决了什么工程问题：玩法数据如何组织，系统之间如何解耦，渲染算法如何落地，以及效果和性能如何被验证。',
+		en: 'My projects connect gameplay design with engineering practice: data-driven systems, decoupled event flows, real-time rendering techniques, and performance-oriented implementation.',
+		cn: '我的项目将玩法设计与工程实践结合起来，覆盖数据驱动系统、解耦的事件流程、实时渲染技术和面向性能的实现。',
 	},
 	contactTitle: {
 		en: 'Open to game engine and graphics roles.',
 		cn: '希望寻找游戏客户端、引擎、图形渲染相关岗位。',
 	},
 	contactBody: {
-		en: 'You can continue through email, GitHub, or the attached resume.',
-		cn: '如果你正在查看这个网站，可以通过邮箱、GitHub 或简历继续了解我的项目。',
+		en: 'For opportunities in game engineering, engine programming, or graphics, please contact me by email or GitHub.',
+		cn: '如有游戏工程、引擎或图形相关岗位机会，欢迎通过邮箱或 GitHub 联系我。',
 	},
 	backHome: { en: 'Back Home', cn: '返回首页' },
 	allProjects: { en: 'All Projects', cn: '全部项目' },
 	myRole: { en: 'My Role', cn: '我的职责' },
 	keyMetrics: { en: 'Key Metrics', cn: '关键信息' },
 	technicalHighlights: { en: 'Technical Highlights', cn: '技术亮点' },
-	demonstrates: { en: 'What this project demonstrates', cn: '这个项目体现了什么能力' },
-	mediaBreakdown: { en: 'Project Breakdown', cn: '项目拆解' },
+	demonstrates: { en: 'Implementation Highlights', cn: '实现重点' },
+	mediaBreakdown: { en: 'Project Media', cn: '项目演示' },
 	mediaBreakdownBody: {
-		en: 'Short clips are grouped by gameplay and technical responsibility, so the project can be understood from both player-facing behavior and implementation work.',
-		cn: '这里把演示视频按玩法和技术职责拆开，让 HR 能先看懂项目效果，也让技术面试官能继续追到实现重点。',
+		en: 'Gameplay flows and rendering results are shown through focused video clips and effect comparisons.',
+		cn: '通过独立视频与效果对比展示玩法流程和渲染结果。',
 	},
 	continue: { en: 'Continue', cn: '继续浏览' },
-	otherProjects: { en: 'Other project dossiers', cn: '其他项目详情' },
+	otherProjects: { en: 'Other Projects', cn: '其他项目' },
 	watchVideo: { en: 'Watch Video', cn: '观看视频' },
 	videoReady: { en: 'Playable Demo', cn: '可播放演示' },
 	mediaPreview: { en: 'Media Preview', cn: '项目画面' },
@@ -315,13 +315,13 @@ export const projects: PortfolioProject[] = [
 				labelCn: '奖励状态',
 				videoFile: 'assets/projects/fishing-master/videos/fever-mode.mp4',
 				description:
-					'Demonstrates the reward state after consecutive perfect catches, temporarily reducing friction and making the fishing loop faster.',
+					'Demonstrates the reward state after consecutive perfect catches, increasing the catch tempo for a limited duration.',
 				descriptionCn:
-					'展示连续 Perfect 捕获后的奖励状态，短时间内降低操作压力，让钓鱼节奏明显加快。',
+					'展示连续 Perfect 捕获后的奖励状态，Fever Mode 会在限定时间内提升捕获节奏。',
 				points: [
 					{
 						en: 'Perfect catches accumulate toward Fever Mode, creating a clear reward for precise QTE input.',
-						cn: 'Perfect 捕获会累计进入 Fever Mode，让精准输入有明确奖励。',
+						cn: 'Perfect 捕获会累计至 Fever Mode，为精准操作提供阶段性奖励。',
 					},
 					{
 						en: 'The boat broadcasts Fever state changes to rods and UI so the mode can affect multiple systems at once.',
@@ -345,8 +345,8 @@ export const projects: PortfolioProject[] = [
 						cn: '炸弹逻辑连接鱼群状态、漂浮鱼表现、收集逻辑、特效和音效反馈。',
 					},
 					{
-						en: 'This makes the project more than a single QTE prototype by adding a tactical choice to the loop.',
-						cn: '它让项目不只是单一 QTE 原型，而是在循环中加入了取舍选择。',
+						en: 'Bomb harvesting introduces a risk-reward choice: faster collection consumes the current fish swarm.',
+						cn: '炸弹捕鱼提供风险与收益之间的选择：快速收集会消耗当前鱼群。',
 					},
 				],
 			},
@@ -357,17 +357,17 @@ export const projects: PortfolioProject[] = [
 				labelCn: '渲染联动',
 				videoFile: 'assets/projects/fishing-master/videos/boat-steering.mp4',
 				description:
-					'Shows the boat moving across the open water. In the implementation, the boat behavior is presented together with the ocean shader rather than as a separate isolated demo.',
+					'Shows the boat moving across open water while the ocean shader updates the surrounding surface.',
 				descriptionCn:
-					'展示船只在开放海面上的移动效果。这个素材可以和海面渲染说明放在一起，强调船体表现和海面 Shader 是一起服务玩法场景的。',
+					'展示船只在开放海面上移动时，海面 Shader 同步更新周围水面。',
 				points: [
 					{
 						en: 'The ocean implementation uses GPU compute passes to produce displacement and normal data for the water material.',
 						cn: '海面实现通过 GPU Compute Shader 生成位移和法线数据，再供水面材质使用。',
 					},
 					{
-						en: 'A future close-up ocean capture would make the FFT water work easier to read visually on the homepage.',
-						cn: '后续如果补录低机位海面近景，会更容易在首页直接看出 FFT Ocean 的效果。',
+						en: 'Boat movement, ocean shading, and scene feedback are connected in one gameplay context.',
+						cn: '船只移动、海面 Shader 与场景反馈在同一段玩法画面中联动。',
 					},
 				],
 			},
@@ -391,9 +391,9 @@ export const projects: PortfolioProject[] = [
 		videoUrl: '',
 		visual: 'tank',
 		summary:
-			'A team project contribution focused on reusable combat systems: data-driven weapons, a shared health component, damage-driven smoke feedback, projectile and hitscan firing, and an Orbital Strike skill.',
+			'Team project contribution centered on reusable combat systems: data-driven weapons, a shared health component, damage-driven smoke feedback, projectile and hitscan firing, and an Orbital Strike skill.',
 		summaryCn:
-			'这是团队项目中的战斗系统部分，我主要负责可复用的武器系统、Health Component、受伤冒烟反馈、Projectile / Hitscan 开火逻辑，以及 Orbital Strike 技能。',
+			'团队项目中的战斗系统实现，包含数据驱动武器、可复用 Health Component、受伤冒烟反馈、Projectile / Hitscan 开火逻辑和 Orbital Strike 技能。',
 		tags: ['UE5', 'C++', 'DataAsset', 'Damage Framework', 'Niagara', 'FSM', 'Multicast Delegates'],
 		metrics: [
 			{
@@ -437,12 +437,12 @@ export const projects: PortfolioProject[] = [
 					'展示战斗模块在实际场景中的整体效果：坦克移动、武器开火、弹道反馈、敌人交战和特效表现同时运作。',
 				points: [
 					{
-						en: 'This clip is best for the homepage because it communicates the project immediately without requiring technical context.',
-						cn: '这段最适合放在首页，因为不用解释技术细节，也能立刻看出这是坦克战斗项目。',
+						en: 'The combat sequence combines tank movement, weapon firing, projectile feedback, enemy engagement, and VFX in one playable scene.',
+						cn: '同一战斗场景中联动坦克移动、武器开火、弹道反馈、敌人交战和战斗 VFX。',
 					},
 					{
-						en: 'The page keeps the team-project boundary clear by describing this as the combat-system contribution rather than the full game.',
-						cn: '页面会明确这是团队项目中的战斗系统贡献，而不是把整个游戏都写成个人完成。',
+						en: 'The demonstrated systems correspond to my team-project contribution: weapon, health, and combat VFX integration.',
+						cn: '演示内容对应我在团队项目中负责的武器、Health 和战斗 VFX 接入部分。',
 					},
 				],
 			},
@@ -500,12 +500,12 @@ export const projects: PortfolioProject[] = [
 					'展示己方坦克在受损冒烟状态下继续移动交战，使 Health Component 的反馈不只停留在静态测试，而是能融入实际战斗过程。',
 				points: [
 					{
-						en: 'This clip complements the health VFX test by showing the same system under moving combat conditions.',
-						cn: '这段补充了冒烟测试，展示同一套 Health Component 反馈在移动交战中的表现。',
+						en: 'The same health feedback remains readable while the tank moves and engages targets.',
+						cn: '坦克在移动和交战过程中，Health 反馈仍然清晰可见。',
 					},
 					{
-						en: 'It helps non-technical viewers understand why health events matter in a game scene.',
-						cn: '它能帮助非技术观众理解生命值事件为什么会影响游戏体验。',
+						en: 'Health feedback remains active while movement and firing continue, keeping the damaged state part of the combat loop.',
+						cn: '在移动和开火持续进行时，Health 反馈仍然生效，使受损状态融入完整战斗循环。',
 					},
 				],
 			},
@@ -593,10 +593,10 @@ export const projects: PortfolioProject[] = [
 				titleCn: 'MIS 采样对比',
 				label: 'Variance Reduction',
 				labelCn: '降噪采样',
-				description:
-					'Cornell Box is used to compare ordinary path tracing against MIS. The comparison makes reflective highlights and indirect light convergence easier to explain visually.',
-				descriptionCn:
-					'使用 Cornell Box 对比普通 Path Tracing 与 MIS。这个对比能直观看出采样策略对高光、间接光收敛和噪声分布的影响。',
+					description:
+						'Cornell Box compares ordinary path tracing with MIS, revealing differences in highlight sampling, indirect-light convergence, and noise.',
+					descriptionCn:
+						'使用 Cornell Box 对比普通 Path Tracing 与 MIS，观察采样策略对高光、间接光收敛和噪声分布的影响。',
 				options: [
 					{
 						label: 'Without MIS',
@@ -655,8 +655,8 @@ export const projects: PortfolioProject[] = [
 						cn: '渲染循环在 color 外同步写入 albedo 和 normal buffer，让降噪器获得场景结构信息。',
 					},
 					{
-						en: 'This is useful for portfolio viewing because a clean preview can be produced from fewer samples.',
-						cn: '这对作品集展示很实用：较少采样也能得到更容易观察的干净结果。',
+						en: 'The denoised output preserves material boundaries while reducing low-sample noise.',
+						cn: '降噪结果在保留材质边界的同时，减少了低采样带来的噪声。',
 					},
 				],
 			},
@@ -667,8 +667,8 @@ export const projects: PortfolioProject[] = [
 				labelCn: '环境光照',
 				description:
 					'The material gallery shows how environment map lighting changes reflections and material readability across several BSDF types.',
-				descriptionCn:
-					'材质球组展示 Environment Map 对反射、材质层次和整体可读性的影响，适合用来说明材质模型和环境光采样的关系。',
+					descriptionCn:
+						'材质球组展示 Environment Map 对不同 BSDF 材质的反射与可读性影响。',
 				options: [
 					{
 						label: 'No Environment',
@@ -691,8 +691,8 @@ export const projects: PortfolioProject[] = [
 						cn: 'Environment Map 使用基于亮度的离散分布表进行采样，并提供对应 PDF 计算。',
 					},
 					{
-						en: 'This clip is used as the homepage preview because it communicates materials and lighting faster than a technical Cornell Box comparison.',
-						cn: '首页使用这段作为预览，因为材质球和环境光比 Cornell Box 更容易被非技术观看者快速理解。',
+						en: 'Environment Map lighting changes highlight response and makes differences between BSDF materials more apparent.',
+						cn: 'Environment Map 光照会改变高光响应，使不同 BSDF 材质之间的差异更加明显。',
 					},
 				],
 			},

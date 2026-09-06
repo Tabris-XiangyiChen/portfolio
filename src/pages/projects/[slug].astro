@@ -155,16 +155,16 @@ const textAttrs = (en: string, cn: string) => ({
 						<p class="eyebrow" {...textAttrs('Comparison Evidence', '对比演示')}>
 							对比演示
 						</p>
-						<h2 {...textAttrs('Feature comparisons from the renderer', '渲染功能对比拆解')}>
-							渲染功能对比拆解
+						<h2 {...textAttrs('Rendering Comparisons', '渲染效果对比')}>
+							渲染效果对比
 						</h2>
 						<p
 							{...textAttrs(
-								'Each comparison keeps two videos in one module, so the result can be read as a before-and-after test instead of separate unrelated clips.',
-								'每个模块把两个视频放在同一个功能说明里，方便直接对比前后效果，而不是把素材拆成互不相关的片段。'
+								'Two render variants are presented together to show the effect of each sampling, lighting, or denoising choice.',
+								'将同一功能的两种渲染结果并列展示，观察采样、光照或降噪策略带来的差异。'
 							)}
 						>
-							每个模块把两个视频放在同一个功能说明里，方便直接对比前后效果，而不是把素材拆成互不相关的片段。
+							将同一功能的两种渲染结果并列展示，观察采样、光照或降噪策略带来的差异。
 						</p>
 						<div class="comparison-grid">
 							{comparisonClips.map((clip, clipIndex) => (
@@ -174,7 +174,7 @@ const textAttrs = (en: string, cn: string) => ({
 											<video
 												controls
 												playsinline
-												preload="metadata"
+																									preload="auto"
 												data-comparison-video={optionIndex}
 												hidden={optionIndex !== 0}
 											>
@@ -242,8 +242,8 @@ const textAttrs = (en: string, cn: string) => ({
 						<p class="eyebrow" {...textAttrs(uiText.mediaBreakdown.en, uiText.mediaBreakdown.cn)}>
 							{uiText.mediaBreakdown.cn}
 						</p>
-						<h2 {...textAttrs('Video evidence and implementation notes', '演示视频与实现拆解')}>
-							演示视频与实现拆解
+						<h2 {...textAttrs('Gameplay and Rendering Clips', '玩法与渲染视频')}>
+							玩法与渲染视频
 						</h2>
 						<p {...textAttrs(uiText.mediaBreakdownBody.en, uiText.mediaBreakdownBody.cn)}>
 							{uiText.mediaBreakdownBody.cn}
@@ -252,7 +252,7 @@ const textAttrs = (en: string, cn: string) => ({
 							{mediaClips.map((clip) => (
 								<section class="clip-card">
 									<div class="clip-media">
-          <video controls playsinline preload="metadata" poster={imageMedia ? asset(imageMedia) : undefined}>
+										<video controls playsinline preload="auto">
 											<source src={asset(clip.videoFile)} type="video/mp4" />
 										</video>
 									</div>
