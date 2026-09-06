@@ -18,11 +18,15 @@ const asset = fromBase;
 const homeHref = basePath;
 const projectHref = (slug: string) => fromBase(`projects/${slug}/`);
 const otherProjects = projects.filter((item) => item.slug !== project.slug);
-const imageMedia = project.previewGif || project.image;
+const imageMedia = project.image;
 const videoFile = project.videoFile;
 const videoUrl = project.videoUrl;
 const mediaClips = project.mediaClips ?? [];
 const comparisonClips = project.comparisonClips ?? [];
+const detailSections = project.detailSections ?? [];
+const sectionFor = (id?: string) => detailSections.find((section) => section.id === id);
+const mediaSection = sectionFor(mediaClips[0]?.sectionId);
+const comparisonSection = sectionFor(comparisonClips[0]?.sectionId);
 const textAttrs = (en: string, cn: string) => ({
 	'data-lang-en': en,
 	'data-lang-cn': cn,
@@ -51,7 +55,7 @@ const textAttrs = (en: string, cn: string) => ({
 				{
 					videoFile ? (
 						<div class="media-frame">
-							<video controls playsinline preload="metadata" poster={project.image ? asset(project.image) : undefined}>
+							<video controls playsinline preload="none" poster={imageMedia ? asset(imageMedia) : undefined}>
 								<source src={asset(videoFile)} type="video/mp4" />
 							</video>
 							<span class="media-badge" {...textAttrs(uiText.videoReady.en, uiText.videoReady.cn)}>
@@ -88,7 +92,7 @@ const textAttrs = (en: string, cn: string) => ({
 
 			<div class="hero-copy">
 				<p class="eyebrow">Project {project.id}</p>
-				<h1 {...textAttrs(project.title, project.titleCn)}>{project.titleCn}</h1>
+				<h1 class="project-title" {...textAttrs(project.title, project.titleCn)}>{project.titleCn}</h1>
 				<p class="subtitle" {...textAttrs(project.subtitle, project.subtitleCn)}>{project.subtitleCn}</p>
 				<p class="summary" {...textAttrs(project.summary, project.summaryCn)}>{project.summaryCn}</p>
 				<div class="tag-list">
@@ -97,7 +101,10 @@ const textAttrs = (en: string, cn: string) => ({
 			</div>
 		</section>
 
-		<section class="detail-grid" aria-label="Project details">
+		<section
+			class:list={['detail-grid', detailSections.length > 0 && 'has-detail-sections']}
+			aria-label="Project details"
+		>
 			<article class="detail-card role-card">
 				<p class="eyebrow" {...textAttrs(uiText.myRole.en, uiText.myRole.cn)}>{uiText.myRole.cn}</p>
 				<h2 {...textAttrs(project.type, project.typeCn)}>{project.typeCn}</h2>
@@ -129,8 +136,22 @@ const textAttrs = (en: string, cn: string) => ({
 			</article>
 
 			{
-				comparisonClips.length > 0 ? (
-					<article class="detail-card wide comparison-breakdown-card">
+			comparisonClips.length > 0 ? (
+					<article
+						class="detail-card wide comparison-breakdown-card"
+						data-detail-area={comparisonSection?.id}
+					>
+						{comparisonSection ? (
+							<header class="project-section-heading">
+								<p class="eyebrow" {...textAttrs(comparisonSection.eyebrow, comparisonSection.eyebrowCn)}>
+									{comparisonSection.eyebrowCn}
+								</p>
+								<h2 {...textAttrs(comparisonSection.title, comparisonSection.titleCn)}>{comparisonSection.titleCn}</h2>
+								<p {...textAttrs(comparisonSection.description, comparisonSection.descriptionCn)}>
+									{comparisonSection.descriptionCn}
+								</p>
+							</header>
+						) : null}
 						<p class="eyebrow" {...textAttrs('Comparison Evidence', '对比演示')}>
 							对比演示
 						</p>
@@ -205,8 +226,19 @@ const textAttrs = (en: string, cn: string) => ({
 			}
 
 			{
-				mediaClips.length > 0 ? (
-					<article class="detail-card wide media-breakdown-card">
+			mediaClips.length > 0 ? (
+					<article class="detail-card wide media-breakdown-card" data-detail-area={mediaSection?.id}>
+						{mediaSection ? (
+							<header class="project-section-heading">
+								<p class="eyebrow" {...textAttrs(mediaSection.eyebrow, mediaSection.eyebrowCn)}>
+									{mediaSection.eyebrowCn}
+								</p>
+								<h2 {...textAttrs(mediaSection.title, mediaSection.titleCn)}>{mediaSection.titleCn}</h2>
+								<p {...textAttrs(mediaSection.description, mediaSection.descriptionCn)}>
+									{mediaSection.descriptionCn}
+								</p>
+							</header>
+						) : null}
 						<p class="eyebrow" {...textAttrs(uiText.mediaBreakdown.en, uiText.mediaBreakdown.cn)}>
 							{uiText.mediaBreakdown.cn}
 						</p>
@@ -220,7 +252,7 @@ const textAttrs = (en: string, cn: string) => ({
 							{mediaClips.map((clip) => (
 								<section class="clip-card">
 									<div class="clip-media">
-										<video controls playsinline preload="metadata" poster={project.image ? asset(project.image) : undefined}>
+          <video controls playsinline preload="metadata" poster={imageMedia ? asset(imageMedia) : undefined}>
 											<source src={asset(clip.videoFile)} type="video/mp4" />
 										</video>
 									</div>
@@ -510,6 +542,16 @@ const textAttrs = (en: string, cn: string) => ({
 		text-transform: uppercase;
 	}
 
+	:global(html[data-language="cn"]) .project-title {
+		font-size: clamp(2.45rem, 4.6vw, 4.8rem);
+		line-height: 1.08;
+		text-transform: none;
+		max-width: 100%;
+		white-space: normal;
+		word-break: normal;
+		overflow-wrap: anywhere;
+	}
+
 	h2 {
 		color: #0d2530;
 		font-size: clamp(1.55rem, 3vw, 2.4rem);
@@ -561,6 +603,14 @@ const textAttrs = (en: string, cn: string) => ({
 
 	.detail-card.wide {
 		grid-column: 1 / -1;
+	}
+
+	.detail-grid.has-detail-sections .media-breakdown-card {
+		grid-row: 3;
+	}
+
+	.detail-grid.has-detail-sections .comparison-breakdown-card {
+		grid-row: 4;
 	}
 
 	.metric-grid {
@@ -626,6 +676,26 @@ const textAttrs = (en: string, cn: string) => ({
 	.comparison-breakdown-card {
 		display: grid;
 		gap: 18px;
+	}
+
+	.project-section-heading {
+		margin: -24px -24px 0;
+		padding: 20px 24px 16px;
+		border-bottom: 1px solid rgba(15, 96, 120, 0.14);
+		border-left: 4px solid #0f7d99;
+		background: rgba(237, 248, 250, 0.52);
+	}
+
+	.project-section-heading .eyebrow {
+		margin-bottom: 8px;
+	}
+
+	.project-section-heading h2 {
+		margin-bottom: 8px;
+	}
+
+	.project-section-heading p:last-child {
+		margin-bottom: 0;
 	}
 
 	.media-breakdown-card h2 {

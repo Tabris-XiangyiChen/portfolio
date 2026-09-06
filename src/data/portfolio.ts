@@ -21,6 +21,7 @@ type EducationItem = {
 };
 
 type ProjectMediaClip = {
+	sectionId?: string;
 	title: string;
 	titleCn: string;
 	label: string;
@@ -40,6 +41,7 @@ type ProjectComparisonOption = {
 };
 
 type ProjectComparisonClip = {
+	sectionId?: string;
 	title: string;
 	titleCn: string;
 	label: string;
@@ -48,6 +50,16 @@ type ProjectComparisonClip = {
 	descriptionCn: string;
 	options: ProjectComparisonOption[];
 	points: LocalizedText[];
+};
+
+type ProjectDetailSection = {
+	id: string;
+	eyebrow: string;
+	eyebrowCn: string;
+	title: string;
+	titleCn: string;
+	description: string;
+	descriptionCn: string;
 };
 
 export type PortfolioProject = {
@@ -72,6 +84,7 @@ export type PortfolioProject = {
 	tags: string[];
 	metrics: ProjectMetric[];
 	highlights: LocalizedText[];
+	detailSections?: ProjectDetailSection[];
 	mediaClips?: ProjectMediaClip[];
 	comparisonClips?: ProjectComparisonClip[];
 };
@@ -371,7 +384,7 @@ export const projects: PortfolioProject[] = [
 		typeCn: '多人团队项目',
 		role: 'Responsible for weapon system, health component, Orbital Strike, and combat VFX integration',
 		roleCn: '负责武器系统、Health Component、Orbital Strike 和战斗 VFX 接入',
-		image: '',
+    image: 'assets/projects/tank-combat-system/cover.png',
 		previewGif: '',
 		previewVideo: 'assets/projects/tank-combat-system/videos/combat-overview.mp4',
 		videoFile: 'assets/projects/tank-combat-system/videos/combat-overview.mp4',
@@ -530,9 +543,9 @@ export const projects: PortfolioProject[] = [
 		typeCn: '个人项目',
 		role: 'Rendering Programmer',
 		roleCn: '渲染程序',
-		image: 'assets/projects/cg-demo/cover.png',
-		previewGif: 'assets/projects/cg-demo/preview.gif',
-		previewVideo: 'assets/projects/advanced-path-tracing-renderer/videos/material-gallery-env-on.mp4',
+		image: 'assets/projects/advanced-path-tracing-renderer/material-gallery-cover.png',
+		previewGif: '',
+		previewVideo: '',
 		videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/material-gallery-env-on.mp4',
 		videoUrl: '',
 		visual: 'renderer',
@@ -688,46 +701,166 @@ export const projects: PortfolioProject[] = [
 	{
 		id: '04',
 		slug: 'dx12-renderer-soft-rasterizer',
-		title: 'DX12 Renderer + Soft Rasterizer',
-		titleCn: 'DX12 Renderer + Soft Rasterizer',
-		subtitle: 'Low-level Graphics Programming',
-		subtitleCn: 'DirectX 12 渲染管线与 CPU 软光栅器',
+		title: 'DirectX 12 Graphics & Software Rasterizer',
+		titleCn: 'DirectX 12 图形渲染与软件光栅器',
+		subtitle: 'Interactive Graphics, GPU Features & CPU Rasterizer Optimization',
+		subtitleCn: '交互式图形、GPU 特性与 CPU 光栅器优化',
 		type: 'Personal Project',
 		typeCn: '个人项目',
 		role: 'Engine / Graphics Programmer',
 		roleCn: '引擎与图形程序',
-		image: '',
+    image: 'assets/projects/dx12-renderer-soft-rasterizer/cover.png',
 		previewGif: '',
-		videoFile: '',
+		previewVideo: 'assets/projects/dx12-renderer-soft-rasterizer/videos/instancing.mp4',
+		videoFile: 'assets/projects/dx12-renderer-soft-rasterizer/videos/attack.mp4',
 		videoUrl: '',
 		visual: 'dx12',
 		summary:
-			'A low-level graphics project around DirectX 12 pipeline setup and a CPU software rasterizer with performance optimization experiments.',
+			'A C++ DirectX 12 third-person graphics project paired with a CPU software rasterizer study, covering animation, custom shaders, GPU instancing, and data-oriented performance optimization.',
 		summaryCn:
-			'围绕 DirectX 12 渲染管线和 CPU 软光栅器实现底层图形特性，并进行性能优化实验。',
-		tags: ['C++', 'DirectX 12', 'HLSL', 'POM', 'Instancing', 'AVX2'],
+			'使用 C++ 与 DirectX 12 实现可交互的第三人称图形程序，并完成 CPU 软件光栅器优化实验，涵盖骨骼动画、AABB 碰撞、Normal Mapping、Parallax Occlusion Mapping、GPU Instancing、Vertex Shader Animation，以及 SoA、SSE / AVX2、Tile Binning 和多线程渲染。',
+		tags: ['C++', 'DirectX 12', 'HLSL', 'GPU Instancing', 'Vertex Shader Animation', 'SoA', 'SSE / AVX2', 'Tile Binning'],
 		metrics: [
 			{
-				label: 'Pipeline',
-				labelCn: '渲染管线',
-				value: 'PSO / Root Signature',
-				valueCn: 'PSO / Root Signature',
+				label: 'Graphics Pipeline',
+				labelCn: '图形管线',
+				value: 'PSO / Root Signature / SRV',
+				valueCn: 'PSO / Root Signature / SRV',
 			},
-			{ label: 'Buffer', labelCn: '资源管理', value: 'Ring Buffer', valueCn: 'Ring Buffer' },
-			{ label: 'SIMD', labelCn: '并行优化', value: 'SSE / AVX2', valueCn: 'SSE / AVX2' },
+			{
+				label: 'Realtime Features',
+				labelCn: '实时特性',
+				value: 'Animation / Instancing / POM',
+				valueCn: 'Animation / Instancing / POM',
+			},
+			{ label: 'Rasterizer', labelCn: '光栅器优化', value: 'SoA / AVX2 / Tiles', valueCn: 'SoA / AVX2 / Tiles' },
 		],
 		highlights: [
 			{
-				en: 'Managed PSO, Root Signature, Descriptor Heap, and Shader Reflection.',
-				cn: '管理 PSO、Root Signature、Descriptor Heap 和 Shader Reflection。',
+				en: 'Built a DirectX 12 rendering pipeline with PSO, Root Signature, Descriptor Heap, Shader Reflection, and a ring buffer for frequently updated constant data.',
+				cn: '搭建 DirectX 12 渲染管线，管理 PSO、Root Signature、Descriptor Heap 和 Shader Reflection，并使用 Ring Buffer 更新高频变化的 Constant Buffer 数据。',
 			},
 			{
-				en: 'Implemented Normal Mapping, Parallax Occlusion Mapping, and GPU Instancing.',
-				cn: '实现 Normal Mapping、Parallax Occlusion Mapping 和 GPU Instancing。',
+				en: 'Implemented a third-person camera, skeletal animation playback, AABB collision checks, and input-driven action states for attack and crouch interactions.',
+				cn: '实现第三人称相机、骨骼动画播放、AABB 碰撞检测和输入驱动的动作状态，支持攻击与下蹲等交互。',
 			},
 			{
-				en: 'Optimized the software rasterizer using SoA, SSE / AVX2, tile binning, and a thread pool.',
-				cn: '使用 SoA、SSE / AVX2、Tile Binning 和线程池优化 CPU 软光栅流程。',
+				en: 'Added Normal Mapping, Parallax Occlusion Mapping, GPU Instancing, alpha-tested materials, and time-driven Vertex Shader Animation.',
+				cn: '加入 Normal Mapping、Parallax Occlusion Mapping、GPU Instancing、Alpha Test 材质和基于时间驱动的 Vertex Shader Animation。',
+			},
+			{
+				en: 'Optimized the CPU rasterizer with SoA storage, SSE / AVX2 math, triangle-to-tile binning, and a Thread Pool for parallel raster work.',
+				cn: '使用 SoA 数据布局、SSE / AVX2 数学运算、Triangle-to-Tile Binning 和 Thread Pool 并行化光栅阶段，减少重复计算和调度开销。',
+			},
+		],
+		detailSections: [
+			{
+				id: 'directx12',
+				eyebrow: 'WORKSTREAM 01',
+				eyebrowCn: '子项目 01',
+				title: 'DirectX 12 Interactive Graphics',
+				titleCn: 'DirectX 12 交互式图形程序',
+				description: 'A small third-person graphics program focused on input, animation, materials, and GPU-driven rendering features.',
+				descriptionCn: '以第三人称交互为载体，集中展示角色控制、骨骼动画、材质表现和 GPU 驱动的实时渲染特性。',
+			},
+			{
+				id: 'rasterizer',
+				eyebrow: 'WORKSTREAM 02',
+				eyebrowCn: '子项目 02',
+				title: 'CPU Software Rasterizer Optimization',
+				titleCn: 'CPU 软件光栅器优化',
+				description: 'A separate optimization study that compares data layout, SIMD math, triangle binning, and multithreaded raster work.',
+				descriptionCn: '独立的性能优化实验，围绕数据布局、SIMD 数学运算、三角形分桶和多线程光栅任务展开。',
+			},
+		],
+		mediaClips: [
+			{
+				sectionId: 'directx12',
+				title: 'Character Attack',
+				titleCn: '角色攻击动作',
+				label: 'Animation State',
+				labelCn: '动画状态',
+				videoFile: 'assets/projects/dx12-renderer-soft-rasterizer/videos/attack.mp4',
+				description: 'Shows the player character entering an attack action through input-driven animation state changes.',
+				descriptionCn: '展示角色通过输入切换到攻击动作，说明动画状态与玩家控制之间的连接。',
+				points: [
+					{ en: 'The action state is timed separately from the locomotion state so the animation can return to idle or movement cleanly.', cn: '攻击动作使用独立的计时状态管理，结束后可以自然回到待机或移动状态。' },
+					{ en: 'AABB collision checks support interaction between the player and nearby NPCs.', cn: 'AABB 碰撞检测用于支持角色与附近 NPC 的交互判断。' },
+				],
+			},
+			{
+				sectionId: 'directx12',
+				title: 'Crouch Animation',
+				titleCn: '下蹲与角色控制',
+				label: 'Character Control',
+				labelCn: '角色控制',
+				videoFile: 'assets/projects/dx12-renderer-soft-rasterizer/videos/crouch.mp4',
+				description: 'Demonstrates a crouch action driven by character input and skeletal animation playback.',
+				descriptionCn: '展示输入驱动的下蹲动作，以及骨骼动画在实时角色控制中的播放。',
+				points: [
+					{ en: 'AnimationInstance interpolates bone transforms between keyframes for continuous motion.', cn: 'AnimationInstance 在关键帧之间插值骨骼变换，生成连续动作。' },
+					{ en: 'The third-person camera keeps the controlled character readable while the pose changes.', cn: '第三人称相机在姿态变化时保持角色主体清晰可见。' },
+				],
+			},
+			{
+				sectionId: 'directx12',
+				title: 'GPU Instancing',
+				titleCn: 'GPU Instancing',
+				label: 'Draw Efficiency',
+				labelCn: '绘制效率',
+				videoFile: 'assets/projects/dx12-renderer-soft-rasterizer/videos/instancing.mp4',
+				description: 'Shows many repeated objects rendered through one indexed-instanced draw call.',
+				descriptionCn: '展示通过一次 Indexed Instanced Draw Call 渲染多个重复物体。',
+				points: [
+					{ en: 'Per-instance world matrices are supplied through a second vertex buffer.', cn: '每个实例的 World Matrix 通过第二个 Vertex Buffer 提供。' },
+					{ en: 'DrawIndexedInstanced reduces repeated CPU submission work compared with issuing one draw call per object.', cn: '相比每个物体单独提交 Draw Call，DrawIndexedInstanced 可以减少 CPU 端的重复提交工作。' },
+				],
+			},
+			{
+				sectionId: 'directx12',
+				title: 'Vertex Shader Animation',
+				titleCn: 'Vertex Shader Animation',
+				label: 'GPU Animation',
+				labelCn: 'GPU 动画',
+				videoFile: 'assets/projects/dx12-renderer-soft-rasterizer/videos/vertex-shader-animation.mp4',
+				description: 'Uses time-driven coordinate offsets in the Vertex Shader to create continuous surface motion.',
+				descriptionCn: '在 Vertex Shader 中使用时间驱动的坐标偏移，生成连续的表面动画。',
+				points: [
+					{ en: 'The shader receives per-frame time data through a constant buffer.', cn: 'Shader 通过 Constant Buffer 接收每帧更新的时间数据。' },
+					{ en: 'The offset is calculated on the GPU, avoiding per-frame mesh edits on the CPU.', cn: '位移计算在 GPU 端完成，避免 CPU 每帧修改网格顶点。' },
+				],
+			},
+		],
+		comparisonClips: [
+			{
+				sectionId: 'rasterizer',
+				title: 'Software Rasterizer Workloads',
+				titleCn: '软件光栅器场景演示',
+				label: 'Optimization Evidence',
+				labelCn: '优化流程',
+				description: 'Scene 1 and Scene 2 show the optimized software rasterizer under different workloads. The clips are not visual before-and-after comparisons; the performance difference is measured through frame time and profiler output.',
+				descriptionCn: 'Scene 1 和 Scene 2 展示优化后的 CPU 软件光栅器在不同场景下的运行结果。它们不是画面前后对比，优化效果主要通过帧时间和 Profiler 数据衡量。',
+				options: [
+					{
+						label: 'Scene 1',
+						labelCn: '场景 1',
+						videoFile: 'assets/projects/dx12-renderer-soft-rasterizer/videos/rasterizer-scene-1.mp4',
+						description: 'A rasterizer workload used to inspect the optimized drawing path.',
+						descriptionCn: '用于观察优化后光栅绘制流程的场景。',
+					},
+					{
+						label: 'Scene 2',
+						labelCn: '场景 2',
+						videoFile: 'assets/projects/dx12-renderer-soft-rasterizer/videos/rasterizer-scene-2.mp4',
+						description: 'A second workload for checking how the optimized pipeline behaves with a different scene.',
+						descriptionCn: '用于观察优化管线在另一种场景负载下的运行情况。',
+					},
+				],
+				points: [
+					{ en: 'SoA separates positions, normals, and colors into contiguous arrays so SIMD batches can process eight values at a time.', cn: 'SoA 将位置、法线和颜色拆成连续数组，便于 SIMD 一次处理一组数据。' },
+					{ en: 'Triangle bounding boxes are binned into screen regions before the Thread Pool processes raster work in parallel.', cn: '先根据三角形包围盒将数据分配到屏幕区域，再由 Thread Pool 并行处理光栅任务。' },
+					{ en: 'The report found that algorithm and data-layout choices matter more than simply adding more threads.', cn: '报告中的实验表明，算法和数据布局的选择比单纯增加线程数量更关键。' },
+				],
 			},
 		],
 	},
