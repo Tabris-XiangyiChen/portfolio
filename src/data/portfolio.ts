@@ -92,17 +92,17 @@ export type PortfolioProject = {
 export const profile = {
 	name: 'Xiangyi Chen',
 	nameCn: '陈相屹',
+	siteTitle: 'Archive 01',
 	role: 'Game Engineering Portfolio',
 	roleCn: '游戏工程作品集',
-	headline: 'UE5 C++ gameplay systems, real-time rendering, and graphics programming projects.',
-	headlineCn: '展示 UE5 C++ 玩法系统、实时渲染和底层图形编程项目。',
+	headline: 'UE5 C++ gameplay systems, engine programming, and rendering.',
+	headlineCn: 'UE5 C++ 玩法系统、游戏引擎与渲染开发',
 	intro:
-		'I am a game engineering graduate focused on Unreal Engine, C++ gameplay systems, real-time rendering, and graphics programming. My work combines playable system design with hands-on implementation of rendering pipelines and performance-oriented tools.',
+		'I am a game engineering graduate. My projects include playable fishing and tank combat systems in Unreal Engine, a GPU ocean simulation, and C++ rendering projects.',
 	introCn:
-		'我是一名游戏工程方向硕士毕业生，主要关注 Unreal Engine、C++ 玩法系统、实时渲染和图形编程。项目经历覆盖可玩的系统设计、渲染管线实现以及面向性能的底层工具开发。',
-	email: '1113064699@qq.com',
+		'我是一名游戏工程硕士，做过 UE5 C++ 钓鱼玩法和坦克战斗系统，也实现过 GPU 海面模拟、实时图形管线和 CPU 渲染器。',
 	github: 'https://github.com/Tabris-XiangyiChen',
-	resumeUrl: 'assets/documents/XiangyiChen_GameEngine_CV_zh.pdf',
+	resumeUrl: 'assets/documents/XiangyiChen_GameEngine_EngineFocus_zh.pdf',
 };
 
 export const educationExperience: EducationItem[] = [
@@ -111,7 +111,7 @@ export const educationExperience: EducationItem[] = [
 		schoolCn: '华威大学',
 		degree: 'Games Engineering, MSc',
 		degreeCn: 'Games Engineering, MSc',
-		period: '2025.09 - 2026.12',
+		period: '2025.09 - 2027.01',
 		focus: 'Game engine, advanced computer graphics, real-time rendering, simulation systems',
 		focusCn: '游戏引擎、高级计算机图形学、实时渲染、模拟系统',
 	},
@@ -137,30 +137,26 @@ export const uiText = {
 	selectedProjects: { en: 'Selected Projects', cn: '项目展示' },
 	selectedProjectsTitle: {
 		en: 'Gameplay, rendering, and graphics systems',
-		cn: '玩法、渲染与图形系统实践',
+		cn: '游戏玩法、渲染与图形系统',
 	},
 	selectedProjectsBody: {
-		en: 'Selected work across Unreal Engine gameplay, real-time rendering, and low-level graphics programming.',
-		cn: '围绕 Unreal Engine 玩法系统、实时渲染和底层图形编程的项目实践。',
+		en: 'Playable fishing and combat systems, interactive DirectX 12 graphics, and CPU rendering projects.',
+		cn: '从可玩的钓鱼和战斗系统，到 DirectX 12 交互式图形程序和 CPU 渲染器。',
 	},
 	techStack: { en: 'Tech Stack', cn: '技能栈' },
 	techTitle: { en: 'Focused technical strengths', cn: '核心技术方向' },
 	about: { en: 'About', cn: '关于我' },
 	aboutTitle: {
-		en: 'Game systems, rendering, and engine-level practice.',
-		cn: '我关注玩法系统、渲染技术和引擎层工程实践。',
+		en: 'Game systems and rendering',
+		cn: '游戏系统与渲染开发',
 	},
 	aboutBody: {
-		en: 'My projects connect gameplay design with engineering practice: data-driven systems, decoupled event flows, real-time rendering techniques, and performance-oriented implementation.',
-		cn: '我的项目将玩法设计与工程实践结合起来，覆盖数据驱动系统、解耦的事件流程、实时渲染技术和面向性能的实现。',
+		en: 'On the gameplay side, I have built data-driven fishing and weapon systems and used events to connect gameplay state with player feedback. My rendering work covers RDG compute passes, DirectX 12 pipelines, and CPU rendering optimization.',
+		cn: '玩法开发方面，我用数据配置鱼类和武器参数，通过事件把玩法状态与界面、特效反馈串起来。渲染方面，我做过 RDG 计算管线、DirectX 12 图形管线和 CPU 渲染优化。',
 	},
 	contactTitle: {
-		en: 'Open to game engine and graphics roles.',
-		cn: '希望寻找游戏客户端、引擎、图形渲染相关岗位。',
-	},
-	contactBody: {
-		en: 'For opportunities in game engineering, engine programming, or graphics, please contact me by email or GitHub.',
-		cn: '如有游戏工程、引擎或图形相关岗位机会，欢迎通过邮箱或 GitHub 联系我。',
+		en: 'Open to engine, rendering, and UE5 C++ gameplay roles',
+		cn: '求职方向：游戏引擎、渲染与 UE5 C++ 客户端开发',
 	},
 	backHome: { en: 'Back Home', cn: '返回首页' },
 	allProjects: { en: 'All Projects', cn: '全部项目' },
@@ -198,43 +194,68 @@ export const heroStats = [
 	{
 		label: 'Focus',
 		labelCn: '求职方向',
-		value: 'Engine · Rendering · Gameplay',
-		valueCn: '引擎 · 渲染 · 玩法',
+		value: 'Engine · Rendering · UE5 Gameplay',
+		valueCn: '引擎 · 渲染 · UE5 客户端',
 	},
 	{
-		label: 'Showcase Format',
-		labelCn: '展示方式',
-		value: 'Video Previews + Detail Pages',
-		valueCn: '视频预览 + 详情页',
+		label: 'Rendering Focus',
+		labelCn: '渲染重点',
+		value: 'GPU Pipelines · CPU Rendering',
+		valueCn: 'GPU 管线 · CPU 渲染',
 	},
 ];
 
 export const skillGroups = [
 	{
-		title: 'Programming Languages',
-		titleCn: '编程语言',
-		code: 'CORE.LANG',
-		items: ['C++', 'Python', 'HLSL'],
-	},
-	{
-		title: 'Unreal Engine Systems',
-		titleCn: 'Unreal Engine',
-		code: 'ENGINE.RENDER',
-		items: ['UE5 C++', 'RDG', 'Compute Shader', 'DataAsset / DataTable', 'Niagara', 'UMG'],
-	},
-	{
-		title: 'Rendering & Optimization',
-		titleCn: '渲染与性能优化',
-		code: 'GRAPHICS.CORE',
+		title: 'Development Skills',
+		titleCn: '开发技能',
+		code: 'CORE.SKILLS',
 		items: [
-			'DirectX 12',
-			'PBR',
-			'Ray Tracing',
-			'BVH / MIS',
-			'FFT Ocean',
-			'Soft Rasterization',
-			'SIMD / Multithreading',
-			'RenderDoc',
+			{ en: 'C++', cn: 'C++' },
+			{ en: 'HLSL', cn: 'HLSL' },
+			{ en: 'Python', cn: 'Python' },
+			{ en: 'Visual Studio', cn: 'Visual Studio' },
+			{ en: 'Git / GitHub', cn: 'Git / GitHub' },
+			{ en: 'RenderDoc / PIX', cn: 'RenderDoc / PIX' },
+			{ en: 'Codex', cn: 'Codex' },
+		],
+	},
+	{
+		title: 'Engine & Real-time Rendering',
+		titleCn: '引擎与实时渲染',
+		code: 'ENGINE.REALTIME',
+		items: [
+			{ en: 'Unreal Engine 5', cn: 'Unreal Engine 5' },
+			{ en: 'DirectX 12', cn: 'DirectX 12' },
+			{ en: 'RDG', cn: 'RDG' },
+			{ en: 'Compute Shader', cn: 'Compute Shader' },
+			{ en: 'GPU Instancing', cn: 'GPU Instancing' },
+			{ en: 'FFT Ocean', cn: 'FFT Ocean' },
+		],
+	},
+	{
+		title: 'UE5 Gameplay Programming',
+		titleCn: 'UE5 客户端与玩法开发',
+		code: 'GAMEPLAY.UE5',
+		items: [
+			{ en: 'DataAsset / DataTable', cn: 'DataAsset / DataTable' },
+			{ en: 'State Machines', cn: '状态机' },
+			{ en: 'Delegates', cn: '委托与事件' },
+			{ en: 'UMG', cn: 'UMG' },
+			{ en: 'Niagara', cn: 'Niagara' },
+		],
+	},
+	{
+		title: 'Offline Rendering & Light Transport',
+		titleCn: '离线渲染与光线传输',
+		code: 'RENDER.OFFLINE',
+		items: [
+			{ en: 'Path Tracing', cn: '路径追踪' },
+			{ en: 'Light Tracing', cn: '光线追踪' },
+			{ en: 'BSDF', cn: 'BSDF' },
+			{ en: 'MIS', cn: 'MIS' },
+			{ en: 'Environment Map Sampling', cn: '环境贴图采样' },
+			{ en: 'Binned SAH BVH', cn: 'Binned SAH BVH' },
 		],
 	},
 ];
@@ -245,11 +266,11 @@ export const projects: PortfolioProject[] = [
 		slug: 'fishing-master',
 		title: 'Fishing Master',
 		titleCn: 'Fishing Master',
-		subtitle: 'FFT Ocean Rendering & Fishing Gameplay',
-		subtitleCn: '海面模拟与钓鱼玩法实现',
+		subtitle: 'Interactive Fishing Gameplay & GPU FFT Ocean',
+		subtitleCn: '可交互钓鱼玩法与 GPU FFT Ocean',
 		type: 'Personal Project',
 		typeCn: '个人项目',
-		role: 'Gameplay / Rendering Programmer',
+		role: 'Gameplay and Rendering Programmer',
 		roleCn: '玩法与渲染程序',
 		image: 'assets/projects/fishing-master/cover.png',
 		previewGif: 'assets/projects/fishing-master/preview.gif',
@@ -258,9 +279,9 @@ export const projects: PortfolioProject[] = [
 		videoUrl: '',
 		visual: 'ocean',
 		summary:
-			'An Unreal Engine 5 fishing project that connects boat navigation, QTE fishing, Fever Mode, bomb harvesting, and GPU FFT ocean rendering into one playable loop.',
+			'A UE5 C++ fishing game where players steer toward fish schools and time their catches to complete quests. Fish data configures QTE timing, and catches update the HUD. I built the GPU ocean using JONSWAP spectra and RDG compute passes for Butterfly IFFT, with outputs for water shading and boat buoyancy.',
 		summaryCn:
-			'基于 UE5 C++ 实现开放海面钓鱼玩法，将船只移动、QTE 钓鱼、Fever Mode、炸弹捕鱼和 GPU FFT Ocean 海面渲染整合成完整可玩的循环。',
+			'用 UE5 C++ 实现船只驾驶、投竿收线和 QTE 捕获，鱼类数据决定判定窗口，捕获结果联动任务与 HUD。GPU 海面管线基于 JONSWAP 频谱，通过 RDG Compute Pass 执行 Butterfly IFFT，驱动海面着色与船体浮力。',
 		tags: ['UE5', 'C++', 'HLSL', 'RDG', 'Compute Shader', 'FFT Ocean', 'Single Layer Water'],
 		metrics: [
 			{ label: 'Ocean', labelCn: '海面模拟', value: 'JONSWAP', valueCn: 'JONSWAP' },
@@ -270,41 +291,49 @@ export const projects: PortfolioProject[] = [
 				value: 'Compute Shader',
 				valueCn: 'Compute Shader',
 			},
-			{ label: 'Gameplay', labelCn: '玩法循环', value: 'Fishing Loop', valueCn: 'Fishing Loop' },
+			{ label: 'Gameplay', labelCn: '玩法系统', value: 'Fishing / Quests / HUD', valueCn: '钓鱼 / 任务 / 界面反馈' },
 		],
 		highlights: [
 			{
-				en: 'Built the playable loop around boat navigation, fish swarms, QTE catches, Fever Mode, bomb harvesting, quest progress, and HUD updates.',
-				cn: '围绕船只移动、鱼群、QTE 捕获、Fever Mode、炸弹捕鱼、任务进度和 HUD 更新搭建完整玩法循环。',
+				en: 'Implemented rod states for casting and reeling. DataTable and DataAsset hold fish parameters, QTE windows, and quest objectives. Catch results update quest progress and the HUD.',
+				cn: '实现投竿与收线状态，用 DataTable 和 DataAsset 管理鱼类参数、QTE 判定窗口和任务目标，并将捕获结果同步到任务进度与 HUD。',
 			},
 			{
-				en: 'Used DataTable and DataAsset to organize fish species, swarm behavior, QTE timing, quest objectives, and tuning parameters.',
-				cn: '使用 DataTable / DataAsset 组织鱼类数据、鱼群行为、QTE 时间窗口、任务目标和玩法调参数据。',
+				en: 'Initialized four ocean cascades with JONSWAP spectra, using separate patch lengths, amplitudes, wind offsets, and time scales to cover different wave frequencies.',
+				cn: '基于 JONSWAP 频谱初始化 4 组 Ocean Cascade，通过不同 Patch Length、Amplitude、风向偏移和 Time Scale 覆盖不同尺度的波浪频率。',
 			},
 			{
-				en: 'Implemented an FFT ocean pipeline with JONSWAP spectrum generation, RDG compute passes, Butterfly IFFT, displacement and normal LUTs, and Single Layer Water shading.',
-				cn: '实现 FFT Ocean 管线：JONSWAP 频谱生成、RDG Compute Shader、Butterfly IFFT、位移/法线 LUT，以及 Single Layer Water 着色。',
+				en: 'Used RDG compute passes for time-spectrum evolution, Butterfly IFFT in horizontal and vertical stages, and a final assembly pass for spatial outputs.',
+				cn: '使用 RDG Compute Pass 完成时间频谱演化、水平与垂直阶段的 Butterfly IFFT，并通过 Assemble Pass 生成空间域结果。',
+			},
+			{
+				en: 'Generated Displacement and Normal LUT arrays from the assembled FFT data, then consumed them in Clipmap Mesh and Single Layer Water shading for continuous near/far detail.',
+				cn: '将 FFT 结果组装为 Displacement / Normal LUT Array，供 Clipmap Mesh 和 Single Layer Water 着色使用，维持近远尺度的海面细节。',
+			},
+			{
+				en: 'Sampled water height at four points to drive boat buoyancy, pitch, and roll as the player steers across waves.',
+				cn: '通过四点水面高度采样驱动船体浮力、俯仰和横滚，让驾驶中的船体随波浪起伏。',
 			},
 		],
 		mediaClips: [
 			{
 				title: 'Fishing Loop',
 				titleCn: '钓鱼玩法循环',
-				label: 'Main Demo',
-				labelCn: '主要演示',
+				label: 'Fishing and Quests',
+				labelCn: '钓鱼与任务',
 				videoFile: 'assets/projects/fishing-master/videos/fishing-demo.mp4',
-				description:
-					'Shows the basic player-facing loop: approach a fish swarm, trigger rod interaction, complete QTE timing, and update progress through the HUD.',
-				descriptionCn:
-					'展示最核心的玩家流程：驾驶船靠近鱼群，触发鱼竿交互，通过 QTE 完成捕获，并在 HUD 中更新任务进度。',
+					description:
+						'The player steers toward a fish school, casts the rod, and times inputs during reeling. Successful catches advance the quest and update the HUD.',
+					descriptionCn:
+						'玩家驾驶船只靠近鱼群，投竿后在收线阶段按时操作。捕获成功后，任务进度和 HUD 会随之更新。',
 				points: [
 					{
-						en: 'QTE timing is driven by fish data, so different fish can use different catch windows without rewriting gameplay code.',
-						cn: 'QTE 时间窗口由鱼类数据驱动，不同鱼可以配置不同捕获区间，不需要重写玩法代码。',
+						en: 'Fish data defines the QTE timing window, allowing different species to require different input timing.',
+						cn: 'QTE 判定窗口由鱼类数据配置，不同鱼种可以使用不同的操作时机。',
 					},
 					{
-						en: 'Rod state, catch result, quest progress, and UI feedback are connected as a complete gameplay flow.',
-						cn: '鱼竿状态、捕获结果、任务进度和 UI 反馈被串成一个完整流程。',
+						en: 'The rod tracks the current interaction state. The catch result feeds into quest progress and the HUD.',
+						cn: '鱼竿记录当前交互状态，捕获结果随后用于更新任务进度和 HUD。',
 					},
 				],
 			},
@@ -314,14 +343,14 @@ export const projects: PortfolioProject[] = [
 				label: 'Reward State',
 				labelCn: '奖励状态',
 				videoFile: 'assets/projects/fishing-master/videos/fever-mode.mp4',
-				description:
-					'Demonstrates the reward state after consecutive perfect catches, increasing the catch tempo for a limited duration.',
-				descriptionCn:
-					'展示连续 Perfect 捕获后的奖励状态，Fever Mode 会在限定时间内提升捕获节奏。',
+					description:
+						'Consecutive perfect catches lead to a limited-time Fever Mode with a faster catch tempo.',
+					descriptionCn:
+						'连续达成 Perfect 捕获可触发限时 Fever Mode，加快捕获节奏。',
 				points: [
 					{
-						en: 'Perfect catches accumulate toward Fever Mode, creating a clear reward for precise QTE input.',
-						cn: 'Perfect 捕获会累计至 Fever Mode，为精准操作提供阶段性奖励。',
+						en: 'Perfect catches build progress toward Fever Mode and reward precise timing during the fishing loop.',
+						cn: 'Perfect 捕获会累计奖励进度，让精准操作带来阶段性收益。',
 					},
 					{
 						en: 'The boat broadcasts Fever state changes to rods and UI so the mode can affect multiple systems at once.',
@@ -335,18 +364,14 @@ export const projects: PortfolioProject[] = [
 				label: 'Risk / Reward',
 				labelCn: '风险收益',
 				videoFile: 'assets/projects/fishing-master/videos/bomb-gameplay.mp4',
-				description:
-					'Shows an alternative harvesting method: the player can throw a bomb to collect quickly, but it consumes the fish swarm and changes the reward outcome.',
-				descriptionCn:
-					'展示另一种捕鱼方式：玩家可以投掷炸弹快速收集，但会摧毁鱼群并改变收益结果。',
+					description:
+						'Players can collect fish faster by using a bomb, at the cost of consuming the current fish school.',
+					descriptionCn:
+						'玩家可以使用炸弹快速收集鱼获，代价是消耗当前鱼群。',
 				points: [
 					{
 						en: 'Bomb logic is connected with swarm state, floating fish visuals, collection, VFX, and sound feedback.',
 						cn: '炸弹逻辑连接鱼群状态、漂浮鱼表现、收集逻辑、特效和音效反馈。',
-					},
-					{
-						en: 'Bomb harvesting introduces a risk-reward choice: faster collection consumes the current fish swarm.',
-						cn: '炸弹捕鱼提供风险与收益之间的选择：快速收集会消耗当前鱼群。',
 					},
 				],
 			},
@@ -356,18 +381,18 @@ export const projects: PortfolioProject[] = [
 				label: 'Rendering Link',
 				labelCn: '渲染联动',
 				videoFile: 'assets/projects/fishing-master/videos/boat-steering.mp4',
-				description:
-					'Shows the boat moving across open water while the ocean shader updates the surrounding surface.',
-				descriptionCn:
-					'展示船只在开放海面上移动时，海面 Shader 同步更新周围水面。',
+					description:
+						'Shows the runtime link between the GPU FFT ocean outputs, water shading, and boat motion across the open scene.',
+					descriptionCn:
+						'展示 GPU FFT Ocean 输出、水面 Shader 与船体运动之间的运行时联动。',
 				points: [
 					{
-						en: 'The ocean implementation uses GPU compute passes to produce displacement and normal data for the water material.',
-						cn: '海面实现通过 GPU Compute Shader 生成位移和法线数据，再供水面材质使用。',
+						en: 'RDG compute passes produce Displacement and Normal LUT arrays consumed by Clipmap Mesh and Single Layer Water.',
+						cn: 'RDG Compute Pass 生成位移与法线纹理数组，供 Clipmap Mesh 和 Single Layer Water 使用。',
 					},
 					{
-						en: 'Boat movement, ocean shading, and scene feedback are connected in one gameplay context.',
-						cn: '船只移动、海面 Shader 与场景反馈在同一段玩法画面中联动。',
+						en: 'Four-point water-height sampling maps the GPU ocean result to boat buoyancy and pose feedback.',
+						cn: '四点水面高度采样将 GPU 海面结果映射到船体浮力与姿态反馈。',
 					},
 				],
 			},
@@ -391,9 +416,9 @@ export const projects: PortfolioProject[] = [
 		videoUrl: '',
 		visual: 'tank',
 		summary:
-			'Team project contribution centered on reusable combat systems: data-driven weapons, a shared health component, damage-driven smoke feedback, projectile and hitscan firing, and an Orbital Strike skill.',
+			'In this UE5 tank combat team project, I built a data-driven weapon module for projectile and hitscan fire. Health events drive Niagara damage effects, and a finite state machine coordinates Orbital Strike from target lock to impact.',
 		summaryCn:
-			'团队项目中的战斗系统实现，包含数据驱动武器、可复用 Health Component、受伤冒烟反馈、Projectile / Hitscan 开火逻辑和 Orbital Strike 技能。',
+			'在 UE5 坦克对战团队项目中，我负责支持弹体与即时射线命中（Hitscan）的数据驱动武器模块，用生命值事件触发 Niagara 受损特效，并用状态机控制轨道打击的锁定和命中流程。',
 		tags: ['UE5', 'C++', 'DataAsset', 'Damage Framework', 'Niagara', 'FSM', 'Multicast Delegates'],
 		metrics: [
 			{
@@ -412,16 +437,16 @@ export const projects: PortfolioProject[] = [
 		],
 		highlights: [
 			{
-				en: 'Built a data-driven weapon module with UWeaponManagerComponent and weapon DataAssets, supporting both player tanks and AI enemies.',
-				cn: '使用 UWeaponManagerComponent 和武器 DataAsset 搭建数据驱动武器模块，使玩家坦克和 AI 敌人都能复用同一套开火逻辑。',
+				en: 'Separated weapon data from firing logic with UPrimaryDataAsset and UWeaponManagerComponent. Player and AI units can reuse the module for projectile and hitscan weapons.',
+				cn: '用 UPrimaryDataAsset 和 UWeaponManagerComponent 分离武器配置与开火逻辑，让玩家和 AI 复用弹体与射线武器的实现。',
 			},
 			{
-				en: 'Implemented a reusable Health Component based on Unreal Damage Framework, broadcasting health changes to trigger UI and smoke VFX without hard coupling.',
-				cn: '基于 UE Damage Framework 实现可复用 Health Component，通过事件广播触发 UI 和冒烟 VFX，减少系统硬引用。',
+				en: 'Built a reusable Health Component on the Unreal Damage Framework. Multicast delegates broadcast health changes to the Niagara smoke feedback.',
+				cn: '基于 UE Damage Framework 实现可复用的生命值组件，通过多播委托广播生命值变化，触发 Niagara 冒烟反馈。',
 			},
 			{
-				en: 'Implemented the Orbital Strike skill as a state machine with tracking, locking, dropping, radial damage, decal feedback, and Niagara impact effects.',
-				cn: '用 FSM 实现 Orbital Strike 技能流程，包括追踪、锁定、投放、范围伤害、地面预警 Decal 和 Niagara 爆炸表现。',
+				en: 'Used a finite state machine to coordinate Orbital Strike target tracking, ground warnings, radial damage, and Niagara impact effects.',
+				cn: '用状态机组织轨道打击的目标追踪与锁定，将地面预警、范围伤害和 Niagara 命中特效接入同一流程。',
 			},
 		],
 		mediaClips: [
@@ -495,17 +520,13 @@ export const projects: PortfolioProject[] = [
 				labelCn: '状态反馈',
 				videoFile: 'assets/projects/tank-combat-system/videos/damaged-combat.mp4',
 				description:
-					'Shows a moving combat scenario where the player tank is already damaged, making the health feedback readable during normal gameplay rather than only in a static test.',
+						'The damaged tank keeps moving and firing while smoke signals its condition during combat.',
 				descriptionCn:
-					'展示己方坦克在受损冒烟状态下继续移动交战，使 Health Component 的反馈不只停留在静态测试，而是能融入实际战斗过程。',
+						'己方坦克受损后仍可移动和开火，持续的烟雾让玩家在交战中也能看出车辆状态。',
 				points: [
 					{
-						en: 'The same health feedback remains readable while the tank moves and engages targets.',
-						cn: '坦克在移动和交战过程中，Health 反馈仍然清晰可见。',
-					},
-					{
-						en: 'Health feedback remains active while movement and firing continue, keeping the damaged state part of the combat loop.',
-						cn: '在移动和开火持续进行时，Health 反馈仍然生效，使受损状态融入完整战斗循环。',
+						en: 'The smoke effect is driven by the health state and remains visible while the tank moves and fires.',
+						cn: '烟雾由生命值状态驱动，在移动和开火期间持续显示。',
 					},
 				],
 			},
@@ -552,7 +573,7 @@ export const projects: PortfolioProject[] = [
 		summary:
 			'A C++ offline renderer focused on path tracing and light transport, with physically based BSDFs, MIS, environment map sampling, Binned SAH BVH, tile-based multithreading, and Intel OIDN denoising.',
 		summaryCn:
-			'使用 C++ 实现离线路径追踪渲染器，覆盖基于物理的 BSDF 材质、MIS、Environment Map Sampling、Binned SAH BVH、Tile-based 多线程和 Intel OIDN 降噪。',
+			'使用 C++ 实现离线路径追踪渲染器，覆盖基于物理的 BSDF 材质、MIS、环境贴图采样、Binned SAH BVH、分块多线程和 Intel OIDN 降噪。',
 		tags: ['C++', 'Path Tracing', 'BSDF', 'MIS', 'Environment Map', 'Binned SAH BVH', 'Intel OIDN'],
 		metrics: [
 			{
@@ -572,11 +593,11 @@ export const projects: PortfolioProject[] = [
 		highlights: [
 			{
 				en: 'Implemented multiple BSDF models including GGX conductor, microfacet dielectric, glass, Oren-Nayar diffuse, and Plastic materials.',
-				cn: '实现 GGX conductor、microfacet dielectric、glass、Oren-Nayar diffuse 和 Plastic 等 BSDF 材质模型。',
+				cn: '实现 GGX 导体、Microfacet Dielectric、Glass、Oren-Nayar 漫反射和 Plastic 等 BSDF 材质模型。',
 			},
 			{
 				en: 'Built path tracing with direct lighting, Russian Roulette path termination, MIS weights, and explicit handling for light hits and environment lighting.',
-				cn: '实现 Path Tracing 主流程，包括直接光照、Russian Roulette 路径终止、MIS 权重，以及命中光源和环境光时的能量处理。',
+				cn: '实现 Path Tracing 主流程，包括直接光照、俄罗斯轮盘赌（Russian Roulette）路径终止、MIS 权重，以及命中光源和环境光时的能量处理。',
 			},
 			{
 				en: 'Extended the renderer with Light Tracing and Instant Radiosity, storing VPLs and evaluating visible VPL contribution during the camera pass.',
@@ -584,7 +605,7 @@ export const projects: PortfolioProject[] = [
 			},
 			{
 				en: 'Reduced render noise and waiting time with environment map importance sampling, Binned SAH BVH traversal, tile-based multithreading, and Intel OIDN.',
-				cn: '通过 Environment Map importance sampling、Binned SAH BVH、Tile-based 多线程和 Intel OIDN，降低噪声并缩短等待时间。',
+				cn: '通过环境贴图重要性采样、Binned SAH BVH、分块多线程和 Intel OIDN，降低噪声并缩短等待时间。',
 			},
 		],
 		comparisonClips: [
@@ -603,24 +624,24 @@ export const projects: PortfolioProject[] = [
 						labelCn: '未使用 MIS',
 						videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/cornellbox-mis-off.mp4',
 						description: 'Baseline path tracing without multiple importance sampling.',
-						descriptionCn: '普通 Path Tracing 结果，没有使用 Multiple Importance Sampling。',
+						descriptionCn: '普通 Path Tracing 结果，没有使用多重重要性采样。',
 					},
 					{
 						label: 'With MIS',
 						labelCn: '使用 MIS',
 						videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/cornellbox-mis-on.mp4',
 						description: 'MIS balances BSDF sampling and light sampling to reduce visible variance.',
-						descriptionCn: 'MIS 在 BSDF sampling 与 light sampling 之间计算权重，用于降低可见噪声。',
+						descriptionCn: 'MIS 在 BSDF 采样与光源采样之间计算权重，用于降低可见噪声。',
 					},
 				],
 				points: [
 					{
 						en: 'The implementation converts area-light probability to solid-angle probability before applying balance-heuristic weights.',
-						cn: '实现时将 Area Light 的面积概率转换到 Solid Angle 概率域，再用 balance heuristic 计算权重。',
+						cn: '实现时将面光源的面积概率转换为立体角概率域，再用 balance heuristic 计算权重。',
 					},
 					{
 						en: 'The renderer also handles paths that randomly hit emissive surfaces or the environment map after a BSDF sample.',
-						cn: '当 BSDF sample 后随机命中发光面或环境光时，渲染器会继续用上一跳的 PDF 计算贡献权重。',
+						cn: '当 BSDF 采样后随机命中发光面或环境光时，渲染器会继续用上一跳的 PDF 计算贡献权重。',
 					},
 				],
 			},
@@ -662,37 +683,37 @@ export const projects: PortfolioProject[] = [
 			},
 			{
 				title: 'Environment Lighting',
-				titleCn: 'Environment Map 光照',
+				titleCn: '环境贴图光照',
 				label: 'Image-Based Lighting',
 				labelCn: '环境光照',
 				description:
 					'The material gallery shows how environment map lighting changes reflections and material readability across several BSDF types.',
-					descriptionCn:
-						'材质球组展示 Environment Map 对不同 BSDF 材质的反射与可读性影响。',
+						descriptionCn:
+						'材质球组展示环境贴图光照对不同 BSDF 材质的反射与可读性影响。',
 				options: [
 					{
 						label: 'No Environment',
 						labelCn: '无环境光',
 						videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/material-gallery-env-off.mp4',
 						description: 'Material gallery without environment lighting.',
-						descriptionCn: '没有 Environment Map 光照的材质球组。',
+						descriptionCn: '没有环境贴图光照的材质球组。',
 					},
 					{
 						label: 'Environment On',
 						labelCn: '启用环境光',
 						videoFile: 'assets/projects/advanced-path-tracing-renderer/videos/material-gallery-env-on.mp4',
 						description: 'Material gallery lit by an environment map.',
-						descriptionCn: '使用 Environment Map 光照后的材质球组。',
+						descriptionCn: '使用环境贴图光照后的材质球组。',
 					},
 				],
 				points: [
 					{
 						en: 'The environment map uses luminance-weighted tabulated distributions for sampling and PDF evaluation.',
-						cn: 'Environment Map 使用基于亮度的离散分布表进行采样，并提供对应 PDF 计算。',
+						cn: '环境贴图使用基于亮度的离散分布表进行采样，并提供对应 PDF 计算。',
 					},
 					{
 						en: 'Environment Map lighting changes highlight response and makes differences between BSDF materials more apparent.',
-						cn: 'Environment Map 光照会改变高光响应，使不同 BSDF 材质之间的差异更加明显。',
+						cn: '环境贴图光照会改变高光响应，使不同 BSDF 材质之间的差异更加明显。',
 					},
 				],
 			},
@@ -701,14 +722,14 @@ export const projects: PortfolioProject[] = [
 	{
 		id: '04',
 		slug: 'dx12-renderer-soft-rasterizer',
-		title: 'DirectX 12 Graphics & Software Rasterizer',
-		titleCn: 'DirectX 12 图形渲染与软件光栅器',
-		subtitle: 'Interactive Graphics, GPU Features & CPU Rasterizer Optimization',
-		subtitleCn: '交互式图形、GPU 特性与 CPU 光栅器优化',
+		title: 'DirectX 12 Real-time Graphics Pipeline',
+		titleCn: 'DirectX 12 实时图形管线',
+		subtitle: 'Third-Person Interaction, Real-Time Rendering & CPU Rasterization',
+		subtitleCn: '第三人称交互、实时渲染与 CPU 软件光栅',
 		type: 'Personal Project',
 		typeCn: '个人项目',
-		role: 'Engine / Graphics Programmer',
-		roleCn: '引擎与图形程序',
+		role: 'Graphics and Interaction Programmer',
+		roleCn: '图形与交互程序',
     image: 'assets/projects/dx12-renderer-soft-rasterizer/cover.png',
 		previewGif: '',
 		previewVideo: 'assets/projects/dx12-renderer-soft-rasterizer/videos/instancing.mp4',
@@ -716,9 +737,9 @@ export const projects: PortfolioProject[] = [
 		videoUrl: '',
 		visual: 'dx12',
 		summary:
-			'A C++ DirectX 12 third-person graphics project paired with a CPU software rasterizer study, covering animation, custom shaders, GPU instancing, and data-oriented performance optimization.',
+			'A C++ DirectX 12 third-person graphics program that pairs skeletal animation and AABB collision detection with a rendering pipeline using shader reflection and a constant buffer ring. A separate CPU rasterizer uses SoA, AVX2, and tile-based parallel rasterization.',
 		summaryCn:
-			'使用 C++ 与 DirectX 12 实现可交互的第三人称图形程序，并完成 CPU 软件光栅器优化实验，涵盖骨骼动画、AABB 碰撞、Normal Mapping、Parallax Occlusion Mapping、GPU Instancing、Vertex Shader Animation，以及 SoA、SSE / AVX2、Tile Binning 和多线程渲染。',
+			'用 C++ 和 DirectX 12 搭建实时图形管线，通过 Shader Reflection 与常量缓冲环管理着色器参数，并支持第三人称控制、骨骼动画和 AABB 碰撞。独立的 CPU 软件光栅器实验采用 SoA、AVX2 和分块并行光栅化。',
 		tags: ['C++', 'DirectX 12', 'HLSL', 'GPU Instancing', 'Vertex Shader Animation', 'SoA', 'SSE / AVX2', 'Tile Binning'],
 		metrics: [
 			{
@@ -760,8 +781,8 @@ export const projects: PortfolioProject[] = [
 				eyebrowCn: '子项目 01',
 				title: 'DirectX 12 Interactive Graphics',
 				titleCn: 'DirectX 12 交互式图形程序',
-				description: 'A small third-person graphics program focused on input, animation, materials, and GPU-driven rendering features.',
-				descriptionCn: '以第三人称交互为载体，集中展示角色控制、骨骼动画、材质表现和 GPU 驱动的实时渲染特性。',
+				description: 'Player input drives the third-person camera and character actions. The DirectX 12 pipeline renders skeletal poses, shaded materials, and instanced scene props.',
+				descriptionCn: '玩家输入驱动第三人称相机和角色动作，DirectX 12 管线负责绘制骨骼动画、材质和实例化场景物体。',
 			},
 			{
 				id: 'rasterizer',

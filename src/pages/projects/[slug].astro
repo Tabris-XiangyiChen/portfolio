@@ -33,7 +33,7 @@ const textAttrs = (en: string, cn: string) => ({
 });
 ---
 
-<Layout title={`${project.title} | ${profile.name}`} description={project.summaryCn}>
+<Layout title={`${profile.siteTitle} / ${project.id}`} description={project.summaryCn}>
 	<main class="detail-shell">
 		<header class="detail-nav">
 			<a href={homeHref} {...textAttrs(uiText.backHome.en, uiText.backHome.cn)}>{uiText.backHome.cn}</a>

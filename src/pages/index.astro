@@ -14,7 +14,7 @@ const textAttrs = (en: string, cn: string) => ({
 });
 ---
 
-<Layout title={`${profile.name} | ${profile.role}`} description={profile.headlineCn}>
+<Layout title={profile.siteTitle} description={profile.headlineCn}>
 	<header class="topbar" aria-label="Primary navigation">
 		<a class="brand-mark" href="#home" aria-label="Back to home">
 			<span>X</span>
@@ -62,9 +62,6 @@ const textAttrs = (en: string, cn: string) => ({
 						</a>
 						<a class="button secondary" href={profile.github} target="_blank" rel="noreferrer">
 							GitHub
-						</a>
-						<a class="button ghost" href={`mailto:${profile.email}`}>
-							<span {...textAttrs(uiText.contact.en, uiText.contact.cn)}>{uiText.contact.cn}</span>
 						</a>
 					</div>
 				</div>
@@ -265,7 +262,7 @@ const textAttrs = (en: string, cn: string) => ({
 							<p>{group.code}</p>
 							<h3 {...textAttrs(group.title, group.titleCn)}>{group.titleCn}</h3>
 							<div class="tag-list">
-								{group.items.map((item) => <span>{item}</span>)}
+								{group.items.map((item) => <span {...textAttrs(item.en, item.cn)}>{item.cn}</span>)}
 							</div>
 						</article>
 					))
@@ -292,10 +289,8 @@ const textAttrs = (en: string, cn: string) => ({
 					<h2 id="contact-title" {...textAttrs(uiText.contactTitle.en, uiText.contactTitle.cn)}>
 						{uiText.contactTitle.cn}
 					</h2>
-					<p {...textAttrs(uiText.contactBody.en, uiText.contactBody.cn)}>{uiText.contactBody.cn}</p>
 				</div>
 				<div class="contact-actions">
-					<a class="button primary" href={`mailto:${profile.email}`}>Email</a>
 					<a class="button secondary" href={profile.github} target="_blank" rel="noreferrer">
 						GitHub
 					</a>
@@ -1243,7 +1238,7 @@ const textAttrs = (en: string, cn: string) => ({
 
 	.skill-grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 14px;
 	}
 
